@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<style>[hidden] { display: none !important; } html, body { margin: 0; }</style>
+<title>Testweekend Grindelwald 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: Kopfband (Event, Countdown, Live-Status) → Kennzahlen-Leiste → Zimmer-Karten mit Belegungsraster
+   → Tickets | Verpflegung → Verlauf | Neueste → durchsuchbare Bestelltabelle. Auslastung in Pistenfarben. */
+:root {
+  --bg: #edf1f4;
+  --surface: #ffffff;
+  --surface-2: #f4f7f9;
+  --ink: #101820;
+  --muted: #5b6977;
+  --line: #d8e0e6;
+  --track: #e3e9ee;
+  --band: #102029;
+  --band-ink: #f2f7fa;
+  --band-muted: #a9bcc7;
+  --accent: #e2552b;
+  --on-accent: #ffffff;
+  --p-green: #15925a;
+  --p-blue: #1f63d6;
+  --p-red: #d3302b;
+  --p-black: #0d1116;
+  --vegi: #7cc79a;
+  --g-w: #b23a7a;
+  --g-m: #2c7488;
+  --crew: #b7791f;
+  --scrim: rgba(6, 12, 16, .55);
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1217; --surface: #141d24; --surface-2: #1a242c; --ink: #e8eef2; --muted: #93a3b0; --line: #26323c;
+    --track: #2a3640; --band: #08131a; --band-ink: #eef5f9; --band-muted: #8ea4b1; --accent: #ff7a4d; --on-accent: #1a0d07;
+    --p-green: #2fbf7b; --p-blue: #5b93ff; --p-red: #ff5a52; --p-black: #dfe6eb; --vegi: #8fd6aa; --g-w: #ef86bd; --g-m: #62c0d4; --crew: #f0b429; --scrim: rgba(0, 0, 0, .65); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1217; --surface: #141d24; --surface-2: #1a242c; --ink: #e8eef2; --muted: #93a3b0; --line: #26323c;
+  --track: #2a3640; --band: #08131a; --band-ink: #eef5f9; --band-muted: #8ea4b1; --accent: #ff7a4d; --on-accent: #1a0d07;
+  --p-green: #2fbf7b; --p-blue: #5b93ff; --p-red: #ff5a52; --p-black: #dfe6eb; --vegi: #8fd6aa; --g-w: #ef86bd; --g-m: #62c0d4; --crew: #f0b429; --scrim: rgba(0, 0, 0, .65); color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); }
+* { box-sizing: border-box; }
+.wrap { max-width: 1340px; margin: 0 auto; padding-inline: clamp(16px, 3vw, 32px); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: .01em; text-wrap: balance; margin: 0; }
+.num, td.n, .tab { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Kopfband */
+.band { background: var(--band); color: var(--band-ink); position: relative; overflow: hidden; }
+.band .wrap { padding-block: 28px 30px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end; justify-content: space-between; position: relative; }
+.band canvas { position: absolute; inset: auto 0 0 0; width: 100%; height: 40px; opacity: .22; pointer-events: none; }
+.band .wrap { z-index: 1; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--band-muted); }
+.band h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1; font-weight: 700; margin-top: 6px; }
+.band .sub { color: var(--band-muted); margin-top: 6px; font-size: 16px; }
+.count { text-align: right; }
+.count b { display: block; font-family: var(--font-display); font-size: clamp(44px, 7vw, 72px); line-height: .9; font-weight: 700; }
+.count span { color: var(--band-muted); }
+.live { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--band-ink); border: 1px solid color-mix(in srgb, var(--band-ink) 18%, transparent); border-radius: 999px; padding: 4px 12px; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--p-green); }
+.live.stale i { background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .live:not(.stale) i { animation: pulse 2s infinite; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-green) 60%, transparent); } 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+main.wrap { padding-block: 26px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+#content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; min-width: 0; }
+#content > section { min-width: 0; }
+section > header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+section > header h2 { font-size: 24px; font-weight: 700; }
+section > header p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+/* Kennzahlen-Leiste */
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.kpi { padding: 14px 16px; border-left: 1px solid var(--line); min-width: 0; }
+.kpi:first-child { border-left: 0; }
+.kpi span { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi b { display: block; font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.kpi b small { font-size: .5em; color: var(--muted); margin-right: 3px; }
+.kpi em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+
+/* Pistenfarben */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.lv-green { --lv: var(--p-green); } .lv-blue { --lv: var(--p-blue); } .lv-red { --lv: var(--p-red); } .lv-black { --lv: var(--p-black); } .lv-none { --lv: var(--track); }
+.bar.lv-none { background: repeating-linear-gradient(45deg, var(--track), var(--track) 6px, transparent 6px, transparent 12px); }
+.sw { background: var(--lv); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent); }
+.bar { display: flex; height: 9px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.bar > i { display: block; flex: none; height: 100%; border-radius: 99px; background: var(--lv); }
+.bar > i:not(:last-child) { border-radius: 99px 0 0 99px; }
+.bar > i.crew { border-radius: 0 99px 99px 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
+.chip .sw { width: 9px; height: 9px; }
+
+/* Zimmer-Karten */
+.stays { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; min-width: 0; }
+.card h3 { font-size: 19px; font-weight: 700; }
+.card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 10px; align-items: flex-start; }
+.card-top h3 { flex: 1 1 9em; min-width: 0; }
+.card-top .chip { flex: none; }
+.big { font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; margin-block: 10px 8px; }
+.big small { font-size: 18px; color: var(--muted); font-weight: 600; }
+.grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.grid i { width: 16px; height: 16px; border-radius: 4px; background: var(--track); }
+.grid i.on { background: var(--lv); }
+/* Crew intern (von Radix aus dem Shop-Bestand genommen, laut Crew-Liste belegt): gestreift in eigener Farbe */
+.grid i.crew, .beds i.crew, .bar > i.crew, .sw.crew { background: repeating-linear-gradient(135deg, var(--crew) 0 3px, color-mix(in srgb, var(--crew) 38%, var(--surface)) 3px 6px); }
+.split { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--muted); margin: -2px 0 8px; }
+.split span { display: inline-flex; align-items: center; gap: 6px; }
+tr.crew td:first-child { box-shadow: inset 3px 0 0 var(--crew); }
+.grid.beds { gap: 7px; }
+.grid .room { display: grid; grid-template-columns: repeat(3, 10px); gap: 3px; padding: 4px; border: 1px dashed var(--line); border-radius: 6px; }
+.grid .room i { width: 10px; height: 10px; border-radius: 2px; }
+.card .foot { margin-top: 12px; font-size: 12px; color: var(--muted); }
+/* Mehrbettzimmer: Belegung nach Geschlecht */
+.dorms { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.dorm { border-top: 4px solid var(--gc, var(--line)); }
+.g-w { --gc: var(--g-w); } .g-m { --gc: var(--g-m); } .g-d, .g-mixed { --gc: var(--accent); } .g-unknown { --gc: var(--muted); } .g-crew { --gc: var(--crew); }
+.gtag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; color: var(--gc, var(--muted)); background: color-mix(in srgb, var(--gc, var(--muted)) 13%, var(--surface)); white-space: nowrap; }
+.beds { display: flex; gap: 5px; margin: 12px 0 10px; }
+.beds i { flex: 1 1 0; max-width: 46px; height: 12px; border-radius: 3px; background: var(--track); }
+.beds i.g-w, .beds i.g-m, .beds i.g-d { background: var(--gc); }
+.beds i.g-unknown { background: repeating-linear-gradient(135deg, var(--muted) 0 3px, transparent 3px 6px); }
+.occ { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+.occ li { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.occ li > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.occ .who { color: var(--muted); font-size: 12px; text-align: right; max-width: 50%; }
+.occ .sub { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.gd { flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: var(--surface); background: var(--gc, var(--muted)); align-self: center; }
+.occ .open { color: var(--muted); font-style: italic; }
+.gd.est { background: transparent; color: var(--gc); box-shadow: inset 0 0 0 2px var(--gc); }
+.beds i.est { background: repeating-linear-gradient(135deg, var(--gc) 0 4px, transparent 4px 7px); }
+.dorm-empty { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; }
+/* Interne Crew (extern gebucht) */
+.crew-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.crew-kpis span { font-size: 13px; padding: 5px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.crew-kpis b { color: var(--ink, inherit); font-weight: 700; }
+.crew-kpis .sum { border-style: dashed; }
+.night { margin: 4px 0 24px; }
+.beds i.guest { background: var(--muted); opacity: .55; }
+.night-h { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.night-h h3 { margin: 0; font-size: 17px; }
+
+/* Teilnehmende nachfragen + Mail-Vorlage */
+.todo-tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 6px; margin: 2px 0 0 6px; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); white-space: nowrap; }
+.todo-tag.check { background: color-mix(in srgb, var(--muted) 16%, var(--surface)); color: var(--muted); }
+td .todo-tag { margin-left: 0; }
+.btn { font: inherit; font-weight: 600; font-size: 13.5px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field > span { font-size: 11.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.field .row { display: flex; gap: 8px; min-width: 0; }
+.field input, .field textarea { flex: 1; min-width: 0; width: 100%; font: inherit; font-size: 14px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); }
+.field textarea { min-height: 260px; resize: vertical; line-height: 1.45; }
+.mail-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+/* Mail-Vorlage unten in der aufgeklappten Bestellung; bleibt beim seitlichen Scrollen der Tabelle sichtbar */
+.mailbox { position: sticky; left: 12px; max-width: min(980px, calc(100vw - 64px)); margin-top: 16px; padding: 10px 12px 10px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; }
+.mailbox.check { border-left-color: var(--muted); }
+.mailbox > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.mailbox > summary::-webkit-details-marker { display: none; }
+.mailbox-head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; min-width: 0; flex: 1 1 18em; }
+.mailbox-head .mb-title { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
+.mailbox-head .mb-info { color: var(--muted); font-size: 13px; }
+.mb-toggle .mb-close, .mailbox[open] .mb-toggle .mb-open { display: none; }
+.mailbox[open] .mb-toggle .mb-close { display: inline; }
+.mb-toggle::after { content: "▾"; font-size: 11px; transition: transform .15s; }
+.mailbox[open] .mb-toggle::after { transform: rotate(180deg); }
+.mailbox-body { display: grid; gap: 10px; margin-top: 12px; padding-bottom: 4px; }
+.mail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 14px; }
+.copied { color: var(--p-green); font-size: 13px; font-weight: 600; }
+.two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.line-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 4px; }
+.line-head b { font-weight: 600; }
+.line-head .tab { color: var(--muted); white-space: nowrap; }
+.line-head .tab strong { color: var(--ink); }
+
+.meal { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.donut { width: 116px; height: 116px; flex: none; }
+.donut .t1 { font: 700 26px var(--font-display); fill: var(--ink); }
+.donut .t2 { font-size: 11px; fill: var(--muted); }
+.meal ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.meal li b { display: inline-block; min-width: 30px; font-family: var(--font-display); font-size: 20px; }
+.passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.pass { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.pass span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.pass b { display: block; font: 700 26px/1.1 var(--font-display); }
+.pass small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.extern { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13.5px; }
+.extern h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.extern table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 13.5px; }
+.extern td, .extern th { padding: 3px 6px 3px 0; text-align: right; font-variant-numeric: tabular-nums; }
+.extern td:first-child, .extern th:first-child { text-align: left; }
+.extern th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.extern tfoot td { border-top: 1px solid var(--line); font-weight: 700; }
+.extern tfoot td:last-child, .extern tbody td:last-child { font-weight: 700; }
+.extern tr.sum td { border-top: 1px solid var(--line); font-weight: 700; }
+.extern { overflow-x: auto; }
+@media (max-width: 480px) {
+  .extern td, .extern th { padding: 3px 4px 3px 0; font-size: 12.5px; }
+  .extern th { font-size: 10.5px; letter-spacing: 0; }
+}
+.hints { margin: 12px 0 0; padding: 10px 12px; background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border-radius: 10px; font-size: 13px; }
+.hints p { margin: 0 0 4px; font-weight: 600; }
+.hints ul { margin: 0; padding-left: 18px; color: var(--muted); }
+
+.chart { width: 100%; height: auto; display: block; }
+.chart .gl { stroke: var(--line); }
+.chart .b { fill: var(--p-blue); }
+.chart .cum { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.chart .dot { fill: var(--accent); }
+.chart text { font-size: 11px; fill: var(--muted); font-family: var(--font-body); }
+.chart-key { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.feed li:first-child { border-top: 0; }
+.feed .who { font-weight: 600; }
+.feed .what { grid-column: 1; font-size: 13px; color: var(--muted); }
+.feed .amt { grid-row: 1 / span 2; grid-column: 2; text-align: right; font-size: 13px; }
+.feed .amt b { display: block; font-size: 15px; }
+.feed li.x { opacity: .55; }
+.new { background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 1px 7px; border-radius: 6px; margin-left: 6px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.toolbar input[type="search"] { flex: 1 1 240px; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13.5px; padding: 7px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.toolbar label { font-size: 13.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.toolbar .cnt { margin-left: auto; font-size: 13px; color: var(--muted); }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 1080px; }
+th { text-align: left; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; background: var(--surface-2); white-space: nowrap; }
+th button { all: unset; cursor: pointer; }
+th button:focus-visible { outline: 2px solid var(--accent); }
+th.n, td.n { text-align: right; }
+td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+td small { display: block; color: var(--muted); font-size: 12px; }
+td.items { max-width: 300px; }
+td.items div + div { margin-top: 2px; }
+.detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; padding-block: 4px; }
+.detail h4 { margin: 0 0 4px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.detail ul { margin: 0; padding-left: 18px; }
+.detail p { margin: 0; white-space: pre-wrap; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--surface-2); }
+tr.x td { opacity: .5; text-decoration: line-through; }
+tr.more td { background: var(--surface-2); font-size: 13.5px; border-top: 0; }
+.vg { display: inline-block; margin-top: 3px; font-size: 11.5px; font-weight: 700; padding: 0 6px; border-radius: 5px; background: color-mix(in srgb, var(--vegi) 30%, transparent); }
+.vg.check { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.lock { max-width: 420px; margin: 8px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 12px; }
+.lock h2 { font-size: 26px; font-weight: 700; }
+.lock p { margin: 0; color: var(--muted); font-size: 14px; }
+.lock input[type="password"] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: inherit; }
+.lock .row2 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.lock label { font-size: 13.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.lock button[type="submit"] { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; }
+.lock .err { color: var(--p-red); font-weight: 600; font-size: 13.5px; }
+.linkbtn { all: unset; cursor: pointer; text-decoration: underline; color: var(--muted); font-size: 12.5px; }
+.empty { padding: 26px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+details.rules { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+details.rules summary { cursor: pointer; font-weight: 600; }
+details.rules li { margin-block: 5px; color: var(--muted); }
+details.rules b { color: var(--ink); }
+.note { font-size: 12.5px; color: var(--muted); text-align: center; }
+
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi:nth-child(4) { border-left: 0; }
+  .kpi:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(odd) { border-left: 0; } .kpi:nth-child(4) { border-left: 1px solid var(--line); }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .count { text-align: left; }
+}
+</style>
+
+<div class="band">
+  <canvas id="ridge" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Radix · Live-Übersicht</div>
+      <h1 id="ev-name">Snowboard Testweekend Grindelwald</h1>
+      <div class="sub" id="ev-sub">Sa 05.12. – So 06.12.2026 · Grindelwald</div>
+      <div class="live stale" id="live"><i></i><span id="live-text">Lade Daten …</span></div>
+    </div>
+    <div class="count"><b id="countdown">–</b><span>Tage bis zum Event</span></div>
+  </div>
+</div>
+
+<main class="wrap" id="app">
+  <div class="empty" id="state-box"><p id="state-msg" style="margin:0">Die Daten werden geladen …</p></div>
+  <form class="lock" id="lock" hidden autocomplete="off">
+    <h2>Passwortgeschützt</h2>
+    <p>Diese Übersicht enthält Kundendaten. Gib das Passwort ein, das du von Radix erhalten hast.</p>
+    <input type="password" id="pw" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password" required>
+    <div class="row2"><label><input type="checkbox" id="remember"> Auf diesem Gerät merken</label><button type="submit" id="unlock">Öffnen</button></div>
+    <p class="err" id="pw-err" role="alert" hidden></p>
+  </form>
+  <div id="content" hidden>
+    <section aria-label="Kennzahlen"><div class="kpis" id="kpis"></div></section>
+
+    <section id="sec-stays">
+      <header>
+        <h2>Unterkunft</h2>
+        <div class="legend" aria-label="Auslastung in Pistenfarben">
+          <span><i class="sw lv-green"></i>unter 50 %</span><span><i class="sw lv-blue"></i>ab 50 %</span>
+          <span><i class="sw lv-red"></i>ab 75 %</span><span><i class="sw lv-black"></i>ausgebucht</span><span><i class="sw crew"></i>Crew intern</span>
+        </div>
+      </header>
+      <div class="stays" id="stays"></div>
+    </section>
+
+    <section id="sec-dorms" hidden>
+      <header>
+        <h2>Mehrbettzimmer · Belegung</h2>
+        <div class="legend" aria-label="Geschlecht">
+          <span><i class="sw" style="background:var(--g-w)"></i>Frauen</span><span><i class="sw" style="background:var(--g-m)"></i>Männer</span>
+          <span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--muted) 0 3px,transparent 3px 6px)"></i>Geschlecht offen</span><span><i class="sw crew"></i>Crew intern</span><span><b style="display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--muted);font-size:9px">?</b>geschätzt (Vorname)</span>
+        </div>
+      </header>
+      <p class="note" style="text-align:left;margin:-6px 0 12px" id="dorm-intro"></p>
+      <div class="dorms" id="dorms"></div>
+      <p class="dorm-empty" id="dorm-empty" hidden></p>
+      <div id="dorm-notes"></div>
+    </section>
+
+    <section id="sec-rooms" hidden>
+      <header>
+        <h2>Doppel- und Viererzimmer · Belegung</h2>
+        <div class="legend" aria-label="Geschlecht">
+          <span><i class="sw" style="background:var(--g-w)"></i>Frauen</span><span><i class="sw" style="background:var(--g-m)"></i>Männer</span>
+          <span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--muted) 0 3px,transparent 3px 6px)"></i>Begleitung offen / Geschlecht offen</span>
+        </div>
+      </header>
+      <p class="note" style="text-align:left;margin:-6px 0 12px">Wer in welchem Zimmer schläft (Nacht Sa → So) – Zimmernummern als Vorschlag, die Lodge teilt die Zimmer zu. Nur belegte Zimmer.</p>
+      <div id="rooms-plan"></div>
+    </section>
+
+    <section id="sec-crew" hidden>
+      <header>
+        <h2>Interne Crew · Radix</h2>
+        <div class="legend" aria-label="Geschlecht">
+          <span><i class="sw" style="background:var(--g-w)"></i>Frauen</span><span><i class="sw" style="background:var(--g-m)"></i>Männer</span>
+        </div>
+      </header>
+      <p class="note" style="text-align:left;margin:-6px 0 12px" id="crew-intro"></p>
+      <div class="crew-kpis" id="crew-kpis"></div>
+      <div id="crew-nights"></div>
+    </section>
+
+    <section class="two">
+      <div class="card"><h3>Tickets &amp; Dinner</h3><p class="note" style="text-align:left;margin:2px 0 12px">verkauft / Kontingent laut Shopware</p><ul class="lines" id="lines"></ul></div>
+      <div class="card"><h3>Verpflegung &amp; Pässe</h3><div id="meals" style="margin-top:10px"></div></div>
+    </section>
+
+    <section class="two">
+      <div class="card"><h3>Verkaufsverlauf</h3><div id="chart" style="margin-top:8px"></div></div>
+      <div class="card"><h3>Neueste Bestellungen</h3><ul class="feed" id="feed" style="margin-top:6px"></ul></div>
+    </section>
+
+    <section id="sec-table">
+      <header><h2>Alle Bestellungen</h2><p>Bestellung antippen für Positionen mit Preisen, Teilnehmende, Bestellkommentar und Notizen.</p></header>
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="Name, Ort, Bestellnummer, Artikel, Bemerkung …" aria-label="Bestellungen durchsuchen">
+        <div class="seg" role="group" aria-label="Nach Art filtern" id="cats">
+          <button type="button" data-cat="" aria-pressed="true">Alle</button>
+          <button type="button" data-cat="Zimmer" aria-pressed="false">Zimmer</button>
+          <button type="button" data-cat="Bett" aria-pressed="false">Bett</button>
+          <button type="button" data-cat="Ticket" aria-pressed="false">Tickets</button>
+          <button type="button" data-cat="Dinner" aria-pressed="false">Dinner</button>
+        </div>
+        <label><input type="checkbox" id="show-x"> Stornierte</label>
+        <label id="only-todo-wrap" hidden><input type="checkbox" id="only-todo"> Nur «Namen fehlen» <span id="todo-count"></span></label>
+        <label id="only-dinner-wrap" hidden><input type="checkbox" id="only-dinner"> Nur «Dinner doppelt?» <span id="dinner-count"></span></label>
+        <span class="cnt" id="cnt"></span>
+      </div>
+      <div id="table"></div>
+    </section>
+
+    <section>
+      <details class="rules">
+        <summary>So wird gezählt</summary>
+        <ul>
+          <li><b>Verkauft</b>: alle nicht stornierten Bestellungen seit dem Verkaufsstart <span id="r-from"></span>. Bestellungen der Vorsaison zählen nicht.</li>
+          <li><b>Kontingent</b> = verkauft + aktueller Restbestand in Shopware. Wird in Shopware nachgebucht, steigt das Kontingent automatisch.</li>
+          <li><b>Crew intern</b>: Zimmer und Betten, die Radix in Shopware von Hand aus dem Bestand genommen hat und die laut Crew-Liste die Radix-Crew belegt. Sie zählen bei Belegung, Personen, Übernachtungen, Dinner und Frühstück mit – nicht bei Bestellungen und Umsatz. Von Hand genommene Plätze ohne Crew (z. B. extern gebuchte Aussteller) erscheinen nicht in der Übersicht und zählen nirgends.</li>
+          <li><b>Personen und Übernachtungen</b>: Doppelzimmer 2, Viererzimmer 4, Bett im Mehrbettzimmer 1. Der Preis gilt pro Zimmer; ob jeder Platz belegt wird, steht erst mit den Teilnehmerdaten fest.</li>
+          <li><b>Dinner Samstag</b>: pro Platz in jeder Zimmer- und Bettbuchung inklusive, dazu einzeln gekaufte «Dinner (exkl. Getränke)». Wer eine Übernachtung hat und trotzdem Dinner kauft, ist mit «Dinner doppelt?» markiert (vielleicht für Gäste ohne Übernachtung, vielleicht ein Versehen) – Mail-Vorlage in der aufgeklappten Bestellung. Diese Dinner zählen bis zur Klärung <b>nicht</b> mit und stehen in Klammern, z.B. «41 (+2)». Geklärt wird bei Radix: Gutschrift → zählen nie, für einen Gast ohne Übernachtung → zählen.</li>
+          <li><b>Vegi</b> stammt aus Hinweisen im Bestellkommentar («vegi», «vegetarisch», «2x vegan» …) und ist orange markiert, bitte prüfen. <b>Fondue</b> = Dinner − Vegi.</li>
+          <li><b>Frühstück Sonntag</b>: pro Platz in Zimmer- und Bettbuchungen.</li>
+          <li><b>Mehrbettzimmer</b>: Vorschlag der automatischen Verteilung – alle Betten einer Bestellung kommen ins gleiche Zimmer (wer zusammen bucht, will zusammen schlafen; das geht der Trennung nach Geschlecht vor), einzeln gebuchte Betten werden nach Frauen und Männern getrennt, Zimmerwünsche berücksichtigt; Restbetten werden mit Gleichgeschlechtlichen aufgefüllt. Das Geschlecht stammt aus der Anrede in Shopware (Herr/Frau) oder aus Nachträgen. Fehlt es, wird es aus eindeutigen Vornamen geschätzt (umrandet markiert, nie gespeichert, bitte bestätigen); bei mehrdeutigen Namen wie Andrea oder Kim und bei noch nicht gemeldeten Begleitpersonen bleibt es offen – sie kommen in ein Zimmer «Geschlecht offen». Neue Bestellungen können den Vorschlag verschieben.</li>
+          <li><b>Pässe</b>: Tageskarte = Skipass + Testpass; der 2-Tages-Pass zählt an beiden Tagen; der Early Bird Deal gilt für 3 Personen an beiden Tagen.</li>
+          <li><b>Umsatz</b> zu Listenpreisen, ohne Shopware-Rabatte und Gutscheine.</li>
+        </ul>
+      </details>
+    </section>
+    <p class="note">Automatisch aus Shopware übernommen (nur lesend) · Radix Event-System · Enthält Kundendaten, nur intern verwenden. · <button type="button" class="linkbtn" id="lockbtn">Sperren</button></p>
+  </div>
+</main>
+
+<script type="application/json" id="radix-data">{
+ "schema": 2,
+ "checkedAt": "2026-12-05T14:35:25.010Z",
+ "dataChangedAt": "2026-12-04T13:03:18.378Z",
+ "dataHash": "429de973a1a45154",
+ "enc": {
+  "alg": "AES-GCM",
+  "kdf": "PBKDF2-SHA256",
+  "iter": 250000,
+  "salt": "YABgxFKE4RAqnOe6+irL6A==",
+  "iv": "LqjF+StvX3+0mEWO",
+  "data": [
+   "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"
+  ],
+  "zip": "gzip"
+ }
+}</script>
+<script>
+(function () {
+  "use strict";
+  var DAY = 86400000;
+  /** Ohne neue Bestätigung länger als das → Warnung «Möglicherweise veraltet» (der Auftrag bestätigt alle 30 Min.). */
+  var STALE_MS = 90 * 60000;
+  var chfFmt = new Intl.NumberFormat("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var intFmt = new Intl.NumberFormat("de-CH");
+  var PAY = { paid: "Bezahlt", open: "Offen", authorized: "Autorisiert", in_progress: "In Bearbeitung", failed: "Fehlgeschlagen",
+    cancelled: "Storniert", refunded: "Erstattet", paid_partially: "Teilweise bezahlt", reminded: "Erinnert", "n/a": "intern" };
+
+  var state = { doc: null, status: "loading", detail: "", started: Date.now(), q: "", cat: "", showX: false, sort: { key: "orderDate", dir: -1 }, open: {}, drafts: {}, mailOpen: {}, onlyTodo: false, onlyDinner: false };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function zurichToday() {
+    try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function num(n) { return intFmt.format(Number(n) || 0); }
+  function chf(n) { return "CHF " + chfFmt.format(Number(n) || 0); }
+  function dateCh(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "." + m[2] + "." + m[1] : ""; }
+  function dayShort(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); if (!m) return "";
+    var wd = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).toLocaleDateString("de-CH", { weekday: "short", timeZone: "UTC" });
+    return wd.replace(".", "") + " " + m[3] + "." + m[2] + ".";
+  }
+  function dateTime(iso) {
+    var d = new Date(iso); if (isNaN(d)) return "";
+    return d.toLocaleString("de-CH", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+  /** «16:04» für heute, sonst «08.10., 15:26» (Zürcher Zeit). */
+  function clock(iso) {
+    var d = new Date(iso); if (isNaN(d)) return "unbekannt";
+    var time = d.toLocaleTimeString("de-CH", { timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit" });
+    var day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+    return day === zurichToday() ? time : dateCh(day).slice(0, 6) + ", " + time;
+  }
+  function ago(iso) {
+    var ms = Date.now() - Date.parse(iso); if (isNaN(ms)) return "unbekannt"; if (ms < 0) return "gerade eben";
+    var m = Math.round(ms / 60000);
+    if (m < 1) return "gerade eben"; if (m < 60) return "vor " + m + " Min."; var h = Math.round(m / 60);
+    return h < 48 ? "vor " + h + " Std." : "vor " + Math.round(h / 24) + " Tagen";
+  }
+  function level(sold, total) {
+    if (total == null) return "none";
+    if (total <= 0) return sold > 0 ? "black" : "none";
+    var r = sold / total; return r >= 1 ? "black" : r >= 0.75 ? "red" : r >= 0.5 ? "blue" : "green";
+  }
+  /** Balken: verkauft in Pistenfarbe, dahinter gestreift die Plätze der Crew intern. */
+  function bar(sold, total, crew) {
+    crew = crew || 0;
+    function pct(v) { return total == null ? 0 : total > 0 ? Math.min(100, Math.round(v / total * 100)) : (v > 0 ? 100 : 0); }
+    var a = pct(sold), b = pct(sold + crew) - a;
+    return '<div class="bar lv-' + level(sold + crew, total) + '" role="img" aria-label="' + num(sold + crew) + ' von ' + (total == null ? "unbekannt" : num(total)) + (crew ? " belegt, davon " + num(crew) + " Crew intern" : "") + '"><i style="width:' + a + '%"></i>' +
+      (b > 0 ? '<i class="crew" style="width:' + b + '%"></i>' : "") + "</div>";
+  }
+  // Dokument einmal prüfen und mit sicheren Standardwerten versehen (Datenbank-Inhalte sind nicht vertrauenswürdig).
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function str(v) { return v == null ? "" : String(v); }
+  function normalize(raw) {
+    if (!raw || typeof raw !== "object" || !raw.report || typeof raw.report !== "object" || !raw.report.event) return null;
+    var r = raw.report, ev = r.event || {}, k = r.kpis || {}, m = r.meals || {};
+    return {
+      checkedAt: str(raw.checkedAt), dataChangedAt: str(raw.dataChangedAt), dataHash: str(raw.dataHash),
+      report: {
+        event: { name: str(ev.name), location: str(ev.location), day1Date: str(ev.day1Date), day2Date: str(ev.day2Date), ordersFrom: str(ev.ordersFrom) },
+        kpis: { bookings: +k.bookings || 0, cancelled: +k.cancelled || 0, persons: +k.persons || 0, revenue: +k.revenue || 0, overnights: +k.overnights || 0, salesQty: +k.salesQty || 0,
+          crewPersons: +k.crewPersons || 0, crewOvernights: +k.crewOvernights || 0 },
+        meals: { dinnerTotal: +m.dinnerTotal || 0, dinnerFromStays: +m.dinnerFromStays || 0, dinnerTickets: +m.dinnerTickets || 0, vegiFromComments: +m.vegiFromComments || 0,
+          vegiTotal: +m.vegiTotal || 0, fondue: +m.fondue || 0, breakfast: +m.breakfast || 0,
+          dinnerCrew: +m.dinnerCrew || 0, breakfastCrew: +m.breakfastCrew || 0,
+          dinnerUnclear: +m.dinnerUnclear || 0, dinnerCredited: +m.dinnerCredited || 0, vegiHints: arr(m.vegiHints) },
+        tickets: arr(r.tickets),
+        contingents: arr(r.contingents).map(function (c) {
+          c = c || {};
+          return { sku: str(c.sku), name: str(c.name), group: str(c.group), unit: str(c.unit), sold: +c.sold || 0,
+            stock: c.stock == null ? null : +c.stock || 0, total: c.total == null ? null : +c.total || 0, groupSize: +c.groupSize || 1,
+            reserved: Math.max(0, +c.reserved || 0), initial: c.initial == null ? null : +c.initial || 0, layout: normLayout(c.layout) };
+        }),
+        salesByDay: arr(r.salesByDay), dorms: normDorms(r.dorms), privateRooms: normPrivateRooms(r.privateRooms), crew: normCrew(r.crew), extern: normExtern(r.extern), rowCols: arr(r.rowCols), rows: arr(r.rows), rowsOmitted: +r.rowsOmitted || 0
+      }
+    };
+  }
+  /** Interne Crew (Radix-Mitarbeitende, extern gebucht): Zimmer mit Personen; null = keine Crew-Daten. */
+  function normCrew(c) {
+    if (!c || typeof c !== "object") return null;
+    var t = c.totals || {};
+    return {
+      source: str(c.source),
+      rooms: arr(c.rooms).slice(0, 40).map(function (r) {
+        r = r || {};
+        return { label: str(r.label), beds: Math.max(0, Math.min(40, +r.beds || 0)), gender: str(r.gender), quota: !!r.quota, separate: !!r.separate, note: str(r.note), alias: str(r.alias), onlyAbove: !!r.onlyAbove,
+          people: arr(r.people).slice(0, 40).map(function (p) {
+            p = p || {};
+            return { name: str(p.name), shop: str(p.shop), gender: gender(p.gender), nightFr: !!p.nightFr, nightSa: p.nightSa !== false, dinner: !!p.dinner, roomFr: str(p.roomFr), liftSa: !!p.liftSa, liftSo: !!p.liftSo };
+          }) };
+      }),
+      totals: { persons: +t.persons || 0, nightFr: +t.nightFr || 0, nightSa: +t.nightSa || 0, dinner: +t.dinner || 0, beds: +t.beds || 0,
+        inReport: { persons: +(t.inReport || t.quota || {}).persons || 0, nightSa: +(t.inReport || t.quota || {}).nightSa || 0, dinner: +(t.inReport || t.quota || {}).dinner || 0 },
+        liftSa: +t.liftSa || 0, liftSo: +t.liftSo || 0 }
+    };
+  }
+  function gender(v) { return v === "w" || v === "m" || v === "d" ? v : null; }
+  /** Mehrbettzimmer-Kacheln je Zimmer: "s" verkauft, "c" Crew intern, "" frei (null = einfache Kacheln). */
+  function normLayout(v) {
+    if (!Array.isArray(v) || !v.length || v.length > 60) return null;
+    return v.map(function (r) {
+      r = r || {};
+      return { label: str(r.label), beds: arr(r.beds).slice(0, 40).map(function (b) { return b === "s" || b === "c" ? b : ""; }) };
+    });
+  }
+  /** Externe Gäste (z. B. Brands) mit Dinner/Liftticket von Radix; null = keine Datei. */
+  function normExtern(e) {
+    if (!e || typeof e !== "object") return null;
+    var t = e.totals || {};
+    return { source: str(e.source), groups: arr(e.groups).slice(0, 60).map(function (g) { g = g || {}; return { name: str(g.name), fondue: +g.fondue || 0, vegi: +g.vegi || 0, lift: +g.lift || 0 }; }),
+      totals: { fondue: +t.fondue || 0, vegi: +t.vegi || 0, dinner: +t.dinner || 0, lift: +t.lift || 0 } };
+  }
+  /** Doppel-/Viererzimmer: Gruppen je Zimmertyp mit belegten Zimmern. */
+  function normPrivateRooms(list) {
+    function occ(o) { o = o || {}; return { name: str(o.name), gender: gender(o.gender), booking: str(o.booking), open: !!o.open, estimated: !!o.estimated && !!gender(o.gender), crew: !!o.crew, staff: !!o.crew && !!o.staff }; }
+    return arr(list).slice(0, 40).map(function (g) {
+      g = g || {};
+      return { roomType: str(g.roomType), free: g.free == null ? null : Math.max(0, +g.free || 0),
+        rooms: arr(g.rooms).slice(0, 80).map(function (r) {
+          r = r || {};
+          return { label: str(r.label), roomType: str(r.roomType), beds: Math.max(0, Math.min(40, +r.beds || 0)), booking: str(r.booking), occupants: arr(r.occupants).slice(0, 40).map(occ) };
+        }) };
+    });
+  }
+  function normDorms(d) {
+    d = d && typeof d === "object" ? d : {};
+    function occ(o) { o = o || {}; return { name: str(o.name), gender: gender(o.gender), booking: str(o.booking), open: !!o.open, estimated: !!o.estimated && !!gender(o.gender), crew: !!o.crew, staff: !!o.crew && !!o.staff }; }
+    return {
+      separation: d.separation !== false,
+      rooms: arr(d.rooms).map(function (r) {
+        r = r || {};
+        return { label: str(r.label), roomType: str(r.roomType), beds: Math.max(0, Math.min(40, +r.beds || 0)), gender: str(r.gender), preset: !!r.preset, occupants: arr(r.occupants).map(occ) };
+      }),
+      unplaced: arr(d.unplaced).map(occ), missingGender: arr(d.missingGender).map(occ), estimatedGender: arr(d.estimatedGender).map(occ), warnings: arr(d.warnings).map(str)
+    };
+  }
+  function safe(fn, arg) { try { fn(arg); } catch (e) { if (window.console) console.error(e); } }
+
+  function rowsOf(rep) {
+    var cols = rep.rowCols || [];
+    // Reservierungen (Crew intern) sind keine Bestellungen – die Crew steht im Zimmerplan und bei «Interne Crew».
+    return (rep.rows || []).map(function (a) { var o = {}; cols.forEach(function (c, i) { o[c] = a[i]; }); return o; }).filter(function (o) { return !o.reserved; });
+  }
+
+  // ------------------------------------------------------------ Kopf & Status
+  function renderHead() {
+    var d = state.doc, live = $("live"), txt = $("live-text");
+    if (state.status === "locked") {
+      live.classList.add("stale");
+      txt.textContent = "Passwortgeschützt · bitte Passwort eingeben";
+      return;
+    }
+    if (!d) {
+      live.classList.add("stale");
+      txt.textContent = state.status === "error" ? "Daten nicht lesbar" : state.status === "empty" ? "Noch keine Daten übertragen" : "Lade Daten …";
+      return;
+    }
+    var ev = d.report.event;
+    $("ev-name").textContent = ev.name;
+    $("ev-sub").textContent = dayShort(ev.day1Date) + " – " + dayShort(ev.day2Date) + ev.day2Date.slice(0, 4) + " · " + ev.location;
+    var days = Math.max(0, Math.round((Date.parse(ev.day1Date + "T00:00:00Z") - Date.parse(zurichToday() + "T00:00:00Z")) / DAY));
+    $("countdown").textContent = num(days);
+    // «Stand» = letzter bestätigter Abgleich mit Shopware (checkedAt); die Seite wird bei jeder Änderung neu
+    // veröffentlicht und sonst alle 30 Min. bestätigt. «letzte Änderung» = seit wann die Daten gleich sind.
+    var staleMs = Date.now() - Date.parse(d.checkedAt);
+    var stale = !(staleMs < STALE_MS);
+    live.classList.toggle("stale", stale);
+    txt.textContent = stale
+      ? "Möglicherweise veraltet · Stand " + clock(d.checkedAt) + " (" + ago(d.checkedAt) + ") – Seite neu laden"
+      : "Stand " + clock(d.checkedAt) + " (" + ago(d.checkedAt) + ") · letzte Änderung " + clock(d.dataChangedAt);
+    live.title = stale
+      ? "Die Übersicht wird mindestens alle 30 Minuten bestätigt. Ist das länger her: Seite neu laden – hilft das nicht, Radix informieren."
+      : "Shopware wird laufend abgeglichen: neue Bestellungen erscheinen in der Regel innert 10 Minuten, ohne Änderungen wird der Stand alle 30 Minuten bestätigt. Letzte Änderung der Daten: " + dateTime(d.dataChangedAt);
+    $("r-from").textContent = ev.ordersFrom ? "(" + dateCh(ev.ordersFrom) + ")" : "";
+  }
+
+  // ------------------------------------------------------------ Kennzahlen
+  function renderKpis(rep) {
+    var k = rep.kpis, m = rep.meals;
+    var items = [
+      ["Bestellungen", num(k.bookings), k.cancelled ? num(k.cancelled) + " storniert" : "keine Stornos"],
+      ["Personen", num(k.persons), "erwartet" + (k.crewPersons ? " · davon " + num(k.crewPersons) + " Crew intern" : "")],
+      ["Übernachtungen", num(k.overnights), "Sa auf So" + (k.crewOvernights ? " · davon " + num(k.crewOvernights) + " Crew" : "")],
+      // Unklare Zusatz-Dinner (Übernachtung + Dinner gekauft) zählen nicht, nur in Klammern.
+      ["Dinner Sa", num(m.dinnerTotal) + (m.dinnerUnclear ? " <small>(+" + num(m.dinnerUnclear) + ")</small>" : ""),
+        num(m.fondue) + " Fondue · " + num(m.vegiTotal) + " Vegi" + (m.dinnerCrew ? " · inkl. " + num(m.dinnerCrew) + " Crew" : "") + (m.dinnerUnclear ? " · (+" + num(m.dinnerUnclear) + ") unklar" : "")],
+      ["Frühstück So", num(m.breakfast), "aus Zimmerbuchungen" + (m.breakfastCrew ? " · inkl. " + num(m.breakfastCrew) + " Crew" : "")],
+      ["Umsatz", '<small>CHF</small>' + chfFmt.format(k.revenue).replace(/\.00$/, ""), "Listenpreise · " + num(k.salesQty) + " Artikel"]
+    ];
+    $("kpis").innerHTML = items.map(function (x) {
+      return '<div class="kpi"><span>' + esc(x[0]) + '</span><b class="num">' + (x[0] === "Umsatz" || x[0] === "Dinner Sa" ? x[1] : esc(x[1])) + '</b><em>' + esc(x[2]) + '</em></div>';
+    }).join("");
+  }
+
+  // ------------------------------------------------------------ Unterkunft
+  function tiles(c) {
+    if (c.layout) {
+      // Mehrbettzimmer wie im Verteilungsvorschlag: Crew intern und Gäste in ihren Zimmern.
+      return '<div class="grid beds" aria-hidden="true">' + c.layout.map(function (r) {
+        var s = r.beds.filter(function (b) { return b === "s"; }).length, k = r.beds.filter(function (b) { return b === "c"; }).length;
+        var what = [s ? num(s) + " verkauft" : "", k ? num(k) + " Crew intern" : ""].filter(Boolean).join(", ") || "frei";
+        return '<div class="room" title="' + esc(r.label + " · " + what) + '">' + r.beds.map(function (b) { return '<i class="' + (b === "s" ? "on" : b === "c" ? "crew" : "") + '"></i>'; }).join("") + "</div>";
+      }).join("") + "</div>";
+    }
+    if (c.total == null) return "";
+    var booked = c.sold + c.reserved;
+    var total = Math.max(c.total || 0, booked); if (!total || total > 240) return "";
+    var cells = []; for (var i = 0; i < total; i++) cells.push('<i class="' + (i < c.sold ? "on" : i < booked ? "crew" : "") + '"></i>');
+    if (c.groupSize > 1) {
+      var g = []; for (var j = 0; j < cells.length; j += c.groupSize) g.push('<div class="room">' + cells.slice(j, j + c.groupSize).join("") + "</div>");
+      return '<div class="grid beds" aria-hidden="true">' + g.join("") + "</div>";
+    }
+    return '<div class="grid" aria-hidden="true">' + cells.join("") + "</div>";
+  }
+  function freeChip(c) {
+    var lv = level(c.sold + c.reserved, c.total);
+    if (c.total == null) return '<span class="chip">Kontingent unbekannt</span>';
+    var free = c.total - c.sold - c.reserved;
+    return '<span class="chip"><i class="sw lv-' + lv + '"></i>' + (free <= 0 ? "Ausgebucht" : "noch " + num(free) + " frei") + "</span>";
+  }
+  function renderStays(rep) {
+    var stays = rep.contingents.filter(function (c) { return c.group === "Unterkunft"; });
+    $("stays").innerHTML = stays.map(function (c) {
+      var lv = level(c.sold + c.reserved, c.total);
+      return '<article class="card lv-' + lv + '"><div class="card-top"><h3>' + esc(c.name.replace(/ inkl\. Dinner & Frühstück/, "").replace(/^1 Bett im /, "")) + "</h3>" + freeChip(c) + "</div>" +
+        '<div class="big num">' + num(c.sold + c.reserved) + ' <small>/ ' + (c.total == null ? "–" : num(c.total)) + " " + esc(c.unit) + "</small></div>" +
+        (c.reserved ? '<div class="split"><span><i class="sw lv-' + lv + '"></i>' + num(c.sold) + ' verkauft</span><span><i class="sw crew"></i>' + num(c.reserved) + " Crew intern</span></div>" : "") +
+        bar(c.sold, c.total, c.reserved) + tiles(c) +
+        '<div class="foot">' + esc(c.sku) + " · inkl. Dinner Sa und Frühstück So" + (c.stock != null ? " · Restbestand Shop " + num(c.stock) : "") + "</div></article>";
+    }).join("") || '<div class="empty">Keine Unterkunftsprodukte.</div>';
+  }
+
+  // ------------------------------------------------------------ Mehrbettzimmer
+  var G_TAG = { w: "Frauen", m: "Männer", d: "divers", mixed: "gemischt", unknown: "Geschlecht offen", empty: "frei", crew: "Crew intern" };
+  var G_DOT = { w: "F", m: "M", d: "D" };
+  function orderOf(o) { var n = o.booking.split(" · ")[0]; return /^\d+$/.test(n) ? "#" + n : n; }
+  /** «Begleitung offen · #10255 · Anna Bachmann» bzw. «Selina Graf · #10234». */
+  function occText(o) { return o.open ? o.name + " · " + orderOf(o) + " · " + o.booking.split(" · ").slice(1).join(" · ") : o.name + " · " + orderOf(o); }
+  /** Gäste einzeln, dann die Radix-Crew mit Namen, reservierte Betten ohne Namen zusammengefasst. */
+  function occLines(list) {
+    var crew = list.filter(function (o) { return o.crew && !o.staff; }).length;
+    return list.filter(function (o) { return !o.crew; }).map(occLine).join("") +
+      list.filter(function (o) { return o.staff; }).map(staffLine).join("") +
+      (crew ? '<li><i class="gd g-crew" title="Von Radix reserviert" aria-label="Von Radix reserviert">C</i><span>' + (crew === 1 ? "1 Bett" : num(crew) + " Betten") + ' Crew intern</span><span class="who">ohne Namen</span></li>' : "");
+  }
+  function occLine(o) {
+    var g = o.gender || "unknown";
+    var label = o.gender ? ({ w: "Frau", m: "Mann", d: "divers" }[o.gender] || "") + (o.estimated ? " (geschätzt nach Vorname – bitte bestätigen)" : "") : "Geschlecht offen";
+    return '<li><i class="gd g-' + g + (o.estimated ? " est" : "") + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + (G_DOT[o.gender] || "?") + (o.estimated ? "?" : "") + "</i>" +
+      '<span class="' + (o.open ? "open" : "") + '">' + esc(o.name) + '</span><span class="who">' + esc(orderOf(o)) + "</span></li>";
+  }
+  /** Radix-Person (Crew intern) im Zimmerplan: Geschlecht wie bei Gästen, rechts der Shop statt der Bestellung. */
+  function staffLine(o) {
+    var lab = (o.gender === "w" ? "Frau" : o.gender === "m" ? "Mann" : "Geschlecht offen") + " · Crew intern";
+    return '<li><i class="gd g-' + (o.gender || "unknown") + '" title="' + lab + '" aria-label="' + lab + '">' + (G_DOT[o.gender] || "?") + "</i>" +
+      "<span>" + esc(o.name) + '</span><span class="who">' + esc(o.booking.split(" · ")[0]) + "</span></li>";
+  }
+  // ------------------------------------------------------------ Interne Crew (Zimmer je Nacht)
+  var NO_ROOM = "Noch ohne Zimmer";
+  /** Frauen, Männer, gemischt oder offen für eine Gruppe von Crew-Personen. */
+  function roomGenderOf(people) {
+    var g = {}; people.forEach(function (p) { g[p.gender || "?"] = 1; });
+    var k = Object.keys(g);
+    return k.indexOf("?") >= 0 ? "unknown" : k.length === 1 ? k[0] : "mixed";
+  }
+  /** «Fr 04.12.» aus einem ISO-Datum plus Tage. */
+  function dayLabel(iso, plus) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!m) return "";
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + (plus || 0)));
+    return ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getUTCDay()] + " " + ("0" + d.getUTCDate()).slice(-2) + "." + ("0" + (d.getUTCMonth() + 1)).slice(-2) + ".";
+  }
+  /** Person in einer Nacht: Name, klein darunter Shop (Sa: «ohne Dinner»), rechts kurze Marken («ab Sa», «bis Sa»). */
+  function nightLine(x, night) {
+    var p = x.p, g = p.gender || "unknown";
+    var label = p.gender === "w" ? "Frau" : p.gender === "m" ? "Mann" : "Geschlecht offen";
+    // Rechts nur kurze Marken; ein Zimmerwechsel steht klein unter dem Namen, damit der Name Platz hat.
+    var hint = night === "fr" ? (!p.nightSa ? "bis Sa" : "") : (!p.nightFr ? "ab Sa" : "");
+    var move = night === "fr" ? (p.nightSa && x.sa !== x.fr ? "Sa → " + x.sa : "") : (p.nightFr && x.fr !== x.sa ? "Fr: " + x.fr : "");
+    var sub = [p.shop, move, night === "sa" && !p.dinner ? "ohne Dinner" : ""].filter(Boolean).join(" · ");
+    return '<li><i class="gd g-' + g + '" title="' + label + '" aria-label="' + label + '">' + (G_DOT[p.gender] || "?") + "</i>" +
+      "<span>" + esc(p.name) + (sub ? '<small class="sub">' + esc(sub) + "</small>" : "") + "</span>" +
+      (hint ? '<span class="who">' + esc(hint) + "</span>" : "") + "</li>";
+  }
+  /** Zimmerkarte für eine Nacht: Kacheln, Belegung, Namen. */
+  function nightCard(group, night) {
+    var people = group.list.map(function (x) { return x.p; }), room = group.room;
+    var open = group.label === NO_ROOM, g = roomGenderOf(people), n = people.length, guests = group.guests || 0;
+    var total = Math.max(room ? room.beds : 0, n + guests), tiles = "";
+    for (var i = 0; i < total; i++) {
+      var p = people[i];
+      tiles += "<i" + (p ? ' class="g-' + (p.gender || "unknown") + '"' : i < n + guests ? ' class="guest" title="Gast (siehe Zimmerplan oben)"' : "") + "></i>";
+    }
+    var note = room && room.note && !room.separate ? (night === "fr" && room.quota ? "Sa " + room.note : room.note) : "";
+    var foot = open ? "Zimmer für diese Nacht noch festlegen"
+      : !room ? "extern bei der Lodge gebucht"
+      : room.separate ? "separat bei der Lodge gebucht · " + room.note + " · oben mitgezählt"
+      : room.quota ? "Shop-Zimmer (Crew intern)" + (note ? " · " + note : guests ? " · mit " + num(guests) + (guests === 1 ? " Gast" : " Gästen") : "") + " · oben mitgezählt"
+      : note || "extern bei der Lodge gebucht";
+    var title = room && room.alias ? room.alias + " · " + group.label : group.label;
+    var count = guests ? num(n) + " Radix + " + num(guests) + (guests === 1 ? " Gast" : " Gäste") : num(n) + " / " + num(total);
+    return '<article class="card dorm g-' + (open ? "unknown" : g) + '"><div class="card-top"><h3>' + esc(title) + '</h3><span class="gtag">' +
+      esc((open ? "offen" : G_TAG[g]) + " · " + count) + "</span></div>" +
+      '<div class="beds" role="img" aria-label="' + num(n) + " von " + num(total) + ' Betten belegt">' + tiles + "</div>" +
+      '<ol class="occ">' + group.list.map(function (x) { return nightLine(x, night); }).join("") + "</ol>" +
+      '<div class="foot">' + esc(foot) + "</div></article>";
+  }
+  function renderCrew(rep) {
+    var c = rep.crew, sec = $("sec-crew");
+    sec.hidden = !c || c.rooms.length === 0;
+    if (sec.hidden) return;
+    var t = c.totals, q = t.inReport, k = rep.kpis, m = rep.meals, ev = rep.event;
+    // Alle Radix-Leute zeigen (User 02.12.: «alles anzeigen, auch wenn schon vorhanden»). In Zimmern, die die Crew mit
+    // Gästen teilt (z. B. 6er 4, 6er 7), zeigt die Samstagskarte die Gäste als graue Kacheln.
+    var guestsIn = {};
+    (rep.dorms.rooms || []).forEach(function (d) { var g = d.occupants.filter(function (o) { return !o.crew; }).length; if (g) guestsIn[d.label] = g; });
+    $("crew-intro").textContent = "Wer in welcher Nacht in welchem Zimmer schläft (Vorschlag) – alle Radix-Leute, auch wer oben schon im Zimmerplan steht." +
+      " Crew-Zimmer bei der Lodge sind in keiner Zahl oben enthalten; Shop-Zimmer der Crew und separat gebuchte Zimmer sind oben schon mitgezählt.";
+    $("crew-kpis").innerHTML = [["Personen", t.persons], ["Nacht Fr → Sa", t.nightFr], ["Nacht Sa → So", t.nightSa], ["Dinner Sa", t.dinner]]
+      .map(function (x) { return "<span>" + esc(x[0]) + " <b>" + num(x[1]) + "</b></span>"; }).join("") +
+      '<span class="sum">Zusammen mit den Kunden: <b>' + num(k.overnights + t.nightSa - q.nightSa) + "</b> Übernachtungen Sa → So · <b>" + num(m.dinnerTotal + t.dinner - q.dinner) + "</b> Dinner Sa</span>";
+    // Jede Person mit ihrem Zimmer je Nacht (Sa: Zimmer der Liste, Fr: eigenes Freitags-Zimmer oder dasselbe).
+    var all = [], order = {}, byLabel = {};
+    // Zimmer mit «nurOben» (z. B. Crew bei Kundinnen im Mehrbettzimmer) hier nicht als Karte – nur ein Hinweis je Nacht.
+    var onlyAbove = c.rooms.filter(function (r) { return r.onlyAbove; });
+    c.rooms.forEach(function (r, i) {
+      if (r.onlyAbove) return;
+      order[r.label] = i;
+      byLabel[r.label] = r;
+      r.people.forEach(function (p) { all.push({ p: p, room: r, sa: p.nightSa ? r.label : "", fr: p.nightFr ? (p.roomFr || r.label) : "" }); });
+    });
+    function groupsOf(night) {
+      var map = {}, keys = [];
+      all.forEach(function (x) {
+        var key = night === "fr" ? x.fr : x.sa;
+        if (!key) return;
+        if (!map[key]) { map[key] = []; keys.push(key); }
+        map[key].push(x);
+      });
+      var rank = function (key) { return key === NO_ROOM ? 1e6 : key in order ? order[key] : 1e5; };
+      keys.sort(function (a, b) { return rank(a) - rank(b); });
+      return keys.map(function (key) { return { label: key, list: map[key], room: byLabel[key] || null, guests: night === "sa" ? guestsIn[key] || 0 : 0 }; });
+    }
+    var nights = [
+      { key: "fr", title: "Nacht " + (dayLabel(ev.day1Date, -1) || "Fr") + " → " + (dayLabel(ev.day1Date, 0) || "Sa") },
+      { key: "sa", title: "Nacht " + (dayLabel(ev.day1Date, 0) || "Sa") + " → " + (dayLabel(ev.day2Date, 0) || "So") }
+    ];
+    $("crew-nights").innerHTML = nights.map(function (nt) {
+      var gs = groupsOf(nt.key);
+      var persons = gs.reduce(function (a, g) { return a + g.list.length; }, 0);
+      var rooms = gs.filter(function (g) { return g.label !== NO_ROOM; }).length;
+      var elsewhere = onlyAbove.map(function (r) { return r.people.filter(function (p) { return nt.key === "fr" ? p.nightFr : p.nightSa; }).map(function (p) { return p.name; }); })
+        .filter(function (names) { return names.length; }).map(function (names) { return names.join(", "); });
+      var hint = elsewhere.length ? '<p class="note" style="text-align:left;margin:10px 0 0">' + esc(elsewhere.join(" · ")) + " " + (elsewhere.join(", ").indexOf(",") >= 0 ? "stehen" : "steht") + " oben bei den Mehrbettzimmern.</p>" : "";
+      return '<div class="night"><div class="night-h"><h3>' + esc(nt.title) + '</h3><span class="chip">' + num(rooms) + " Zimmer · " + num(persons) + (persons === 1 ? " Person" : " Personen") + "</span></div>" +
+        (gs.length ? '<div class="dorms">' + gs.map(function (g) { return nightCard(g, nt.key); }).join("") + "</div>" : '<p class="note" style="text-align:left">Niemand.</p>') + hint + "</div>";
+    }).join("");
+  }
+
+  // ------------------------------------------------------------ Doppel- und Viererzimmer
+  /** Person im Zimmer: Geschlecht (geschätzt umrandet), Name; offene Begleitung kursiv. Bestellung steht im Fuss. */
+  function roomOccLine(o) {
+    if (o.staff) return staffLine(o);
+    var g = o.open ? "unknown" : o.gender || "unknown";
+    var label = o.open ? "Begleitung offen" : o.gender ? ({ w: "Frau", m: "Mann", d: "divers" }[o.gender] || "") + (o.estimated ? " (geschätzt nach Vorname)" : "") : "Geschlecht offen";
+    return '<li><i class="gd g-' + g + (o.estimated ? " est" : "") + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + (o.open ? "?" : (G_DOT[o.gender] || "?") + (o.estimated ? "?" : "")) + "</i>" +
+      '<span class="' + (o.open ? "open" : "") + '">' + esc(o.name) + "</span></li>";
+  }
+  function roomCard(r) {
+    var named = r.occupants.filter(function (o) { return !o.open; });
+    var g = named.length === 0 ? "unknown" : roomGenderOf(named);
+    var tiles = "";
+    for (var i = 0; i < r.beds; i++) { var o = r.occupants[i]; tiles += "<i" + (o ? ' class="g-' + (o.open ? "unknown" : (o.gender || "unknown") + (o.estimated ? " est" : "")) + '"' : "") + "></i>"; }
+    var open = r.occupants.filter(function (o) { return o.open; }).length;
+    // Im ganzen Zimmer spielt das Geschlecht keine Rolle: Etikett zeigt, ob alle Namen da sind.
+    var tag = open ? num(open) + (open === 1 ? " Begleitung offen" : " Begleitungen offen") : "vollständig";
+    return '<article class="card dorm g-' + g + '"><div class="card-top"><h3>' + esc(r.label) + '</h3><span class="gtag">' + esc(tag) + "</span></div>" +
+      '<div class="beds" role="img" aria-label="' + num(r.occupants.length) + " von " + num(r.beds) + ' Plätzen belegt">' + tiles + "</div>" +
+      '<ol class="occ">' + r.occupants.map(roomOccLine).join("") + "</ol>" +
+      '<div class="foot">' + esc(r.booking) + " · " + num(r.occupants.length) + " / " + num(r.beds) + " belegt</div></article>";
+  }
+  function renderPrivateRooms(rep) {
+    var groups = rep.privateRooms || [], sec = $("sec-rooms");
+    sec.hidden = groups.length === 0;
+    if (sec.hidden) return;
+    // Übersicht je Zimmertyp oben, alle Zimmer in EINEM Raster (sonst bleibt rechts viel leer).
+    $("rooms-plan").innerHTML = '<div class="crew-kpis">' + groups.map(function (gr) {
+      var persons = gr.rooms.reduce(function (a, r) { return a + r.occupants.length; }, 0);
+      return "<span>" + esc(gr.roomType) + " <b>" + num(gr.rooms.length) + "</b> Zimmer · " + num(persons) + " Pers." + (gr.free ? " · noch " + num(gr.free) + " frei" : "") + "</span>";
+    }).join("") + "</div>" +
+      '<div class="dorms">' + groups.map(function (gr) { return gr.rooms.map(roomCard).join(""); }).join("") + "</div>";
+  }
+
+  function renderDorms(rep) {
+    var d = rep.dorms, sec = $("sec-dorms");
+    sec.hidden = d.rooms.length === 0;
+    if (sec.hidden) return;
+    $("dorm-intro").textContent = d.separation
+      ? "Vorschlag: Betten einer Bestellung immer zusammen (geht vor der Trennung nach Geschlecht); einzeln gebuchte Betten nach Frauen und Männern getrennt. Geschlecht aus der Anrede in Shopware oder aus Nachträgen; fehlt beides, nach Vorname geschätzt (umrandet, bitte bestätigen)."
+      : "Geschlechtertrennung ist in den Event-Einstellungen ausgeschaltet – Vorschlag ohne Trennung.";
+    var used = d.rooms.filter(function (r) { return r.occupants.length > 0; });
+    var free = d.rooms.filter(function (r) { return r.occupants.length === 0; });
+    $("dorms").innerHTML = used.map(function (r) {
+      var g = G_TAG[r.gender] ? r.gender : "unknown";
+      var beds = "", byOrder = r.occupants.filter(function (o) { return !o.crew; }).concat(r.occupants.filter(function (o) { return o.crew; }));
+      for (var i = 0; i < r.beds; i++) { var o = byOrder[i]; beds += "<i" + (o ? ' class="' + (o.crew && !o.staff ? "crew" : "g-" + (o.gender || "unknown") + (o.estimated ? " est" : "")) + '"' : "") + "></i>"; }
+      var crewBeds = r.occupants.filter(function (o) { return o.crew; }).length;
+      var unknownBeds = r.occupants.filter(function (o) { return !o.gender && !o.crew; }).length;
+      var guessedBeds = r.occupants.filter(function (o) { return o.estimated; }).length;
+      var anonBeds = r.occupants.filter(function (o) { return o.crew && !o.staff; }).length;
+      if (anonBeds && anonBeds === r.occupants.length && !r.preset) g = "crew";
+      var tag = G_TAG[g] + (r.preset ? " · fest" : "") + ((g === "w" || g === "m" || g === "d") && unknownBeds ? " · " + unknownBeds + " offen" : "") + (guessedBeds ? " · " + guessedBeds + " geschätzt" : "") +
+        (crewBeds && g !== "crew" ? " · " + crewBeds + " Crew" : "");
+      return '<article class="card dorm g-' + g + '"><div class="card-top"><h3>' + esc(r.label) + '</h3><span class="gtag">' + esc(tag) + "</span></div>" +
+        '<div class="beds" role="img" aria-label="' + num(r.occupants.length) + " von " + num(r.beds) + ' Betten belegt">' + beds + "</div>" +
+        '<ol class="occ">' + occLines(r.occupants) + "</ol>" +
+        '<div class="foot">' + esc(r.roomType) + " · " + num(r.occupants.length) + " / " + num(r.beds) + " belegt</div></article>";
+    }).join("") || '<div class="empty">Noch keine Betten gebucht.</div>';
+    var fe = $("dorm-empty");
+    fe.hidden = free.length === 0 || used.length === 0;
+    var sizes = free.map(function (r) { return r.beds; });
+    var same = sizes.every(function (n) { return n === sizes[0]; });
+    fe.textContent = "Noch leer: " + free.map(function (r) {
+      return r.label + (r.preset && G_TAG[r.gender] ? " (" + G_TAG[r.gender] + ")" : "") + (same ? "" : " · " + num(r.beds) + " Betten");
+    }).join(", ") + (same && sizes.length ? " · je " + num(sizes[0]) + " Betten" : "");
+    var notes = "";
+    if (d.missingGender.length) {
+      notes += '<div class="hints"><p>Geschlecht fehlt – bitte nachfragen (' + num(d.missingGender.length) + ")</p><ul>" +
+        d.missingGender.map(function (o) { return "<li>" + esc(occText(o)) + "</li>"; }).join("") + "</ul></div>";
+    }
+    if (d.estimatedGender.length) {
+      notes += '<div class="hints"><p>Geschlecht nach Vorname geschätzt – bitte bestätigen (' + num(d.estimatedGender.length) + ")</p><ul>" +
+        d.estimatedGender.map(function (o) { return "<li>" + esc(occText(o)) + " · wahrscheinlich " + (o.gender === "w" ? "Frau" : "Mann") + "</li>"; }).join("") + "</ul></div>";
+    }
+    if (d.unplaced.length) {
+      notes += '<div class="hints"><p>Ohne Bett im Vorschlag (' + num(d.unplaced.length) + ")</p><ul>" +
+        d.unplaced.map(function (o) { return "<li>" + esc(occText(o)) + "</li>"; }).join("") + "</ul></div>";
+    }
+    if (d.warnings.length) {
+      notes += '<div class="hints"><p>Hinweise der Zimmerverteilung</p><ul>' + d.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
+    }
+    $("dorm-notes").innerHTML = notes;
+  }
+
+  // ------------------------------------------------------------ Teilnehmende nachfragen
+  var MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  function eventDates(ev) {
+    var a = /^(\d{4})-(\d{2})-(\d{2})/.exec(ev.day1Date), b = /^(\d{4})-(\d{2})-(\d{2})/.exec(ev.day2Date);
+    if (!a || !b) return "";
+    return a[2] === b[2] ? +a[3] + "./" + +b[3] + ". " + MONTHS[+b[2] - 1] + " " + b[1] : +a[3] + ". " + MONTHS[+a[2] - 1] + " und " + +b[3] + ". " + MONTHS[+b[2] - 1] + " " + b[1];
+  }
+  function followUpOf(r) {
+    if (r.cancelled || !(+r.missingParticipants > 0)) return "";
+    return r.followUp === "unknown" || r.followUp === "check" ? r.followUp : "";
+  }
+  function missingText(r) { var n = +r.missingParticipants || 0; return n === 1 ? "1 Begleitperson ohne Namen" : num(n) + " Begleitpersonen ohne Namen"; }
+  /** Übernachtung (Dinner inklusive) und zusätzlich Dinner gekauft: "ask" nachfragen, "check" erst Kommentar lesen. */
+  function dinnerOf(r) {
+    if (r.cancelled || r.reserved || !(+r.extraDinners > 0)) return "";
+    return r.dinnerCheck === "ask" || r.dinnerCheck === "check" ? r.dinnerCheck : "";
+  }
+  function dinnerText(r) {
+    return num(+r.extraDinners || 0) + "× Dinner zusätzlich gekauft" + (+r.extraDinnerPrice > 0 ? " (" + chf(+r.extraDinnerPrice) + ")" : "") + ", " + num(+r.includedDinners || 0) + "× schon in der Übernachtung inklusive";
+  }
+  function todoTag(r) {
+    var f = followUpOf(r), d = dinnerOf(r);
+    return (f ? '<span class="todo-tag' + (f === "check" ? " check" : "") + '">' + esc(f === "check" ? "Namen fehlen · Kommentar prüfen" : "Namen fehlen") + "</span>" : "") +
+      (d ? '<span class="todo-tag' + (d === "check" ? " check" : "") + '" title="' + esc(dinnerText(r)) + '">' + esc(d === "check" ? "Dinner doppelt? · Kommentar prüfen" : "Dinner doppelt?") + "</span>" : "");
+  }
+  /** Absatz zum zusätzlichen Dinner (in beiden Mail-Vorlagen gleich). */
+  function dinnerLines(r) {
+    var inc = +r.includedDinners || 0, extra = +r.extraDinners || 0;
+    return [
+      "Bei deiner Übernachtung ist das Dinner am Samstagabend für jede Person schon inklusive – bei dir " + (inc === 1 ? "1 Dinner" : num(inc) + " Dinner") + ". Zusätzlich hast du " + (extra === 1 ? "1× «Dinner»" : num(extra) + "× «Dinner»") + " bestellt" + (+r.extraDinnerPrice > 0 ? " (" + chf(+r.extraDinnerPrice) + ")" : "") + ".",
+      "Ist " + (extra === 1 ? "das zusätzliche Dinner" : "das") + " für jemanden, der nicht bei uns übernachtet? Dann schick uns bitte kurz " + (extra === 1 ? "den Namen" : "die Namen") + ". Falls es aus Versehen doppelt gebucht wurde, gib uns einfach Bescheid – dann erhältst du " + (+r.extraDinnerPrice > 0 ? "eine Gutschrift über " + chf(+r.extraDinnerPrice) : "dafür eine Gutschrift") + "."
+    ];
+  }
+  function dinnerDraft(r, ev) {
+    var first = str(r.firstName).trim() || str(r.name).trim().split(/\s+/)[0] || "";
+    var title = str(ev.name).replace(/\s+\d{4}$/, "");
+    var when = eventDates(ev);
+    var body = [
+      first ? "Hoi " + first : "Hoi",
+      "",
+      "Vielen Dank für deine Bestellung #" + str(r.orderNumber) + " und dass du beim " + title + (when ? " am " + when : "") + " dabei bist – wir freuen uns sehr!",
+      "",
+      "Uns ist etwas aufgefallen: " + dinnerLines(r)[0],
+      "",
+      dinnerLines(r)[1],
+      "",
+      "Das Fondue beim Dinner ist vegetarisch – auf Wunsch gibt es eine vegane Alternative. Gib uns einfach Bescheid, wer von euch vegan essen möchte.",
+      "",
+      "Am einfachsten antwortest du direkt auf diese Mail.",
+      "",
+      "Wir freuen uns, das Testweekend gemeinsam mit euch zu verbringen!",
+      "",
+      // Kein «Dein Radix-Team»: Gmail hängt die Signatur mit Namen automatisch an.
+      "Liebe Grüsse aus dem radix"
+    ];
+    return { to: str(r.email).trim(), subject: str(ev.name) + " – Dinner doppelt gebucht? (Bestellung #" + str(r.orderNumber) + ")", body: body.join("\n") };
+  }
+  function mailDraft(r, ev) {
+    var first = str(r.firstName).trim() || str(r.name).trim().split(/\s+/)[0] || "";
+    var missing = Math.max(1, +r.missingParticipants || 0), persons = Math.max(+r.persons || 0, missing + 1);
+    var title = str(ev.name).replace(/\s+\d{4}$/, "");
+    var when = eventDates(ev);
+    var lines = arr(r.lines).map(function (l) { l = l || {}; return "– " + num(l.qty) + "× " + str(l.label); });
+    // Nur nennen, was gebucht ist: reine Ticket-Bestellungen bekommen keine Fragen zu Zimmer und Dinner.
+    var cats = arr(r.categories), labels = arr(r.lines).map(function (l) { return str((l || {}).label); }).join(" ");
+    var hasStay = cats.indexOf("Zimmer") >= 0 || cats.indexOf("Bett") >= 0;
+    var hasDinner = hasStay || cats.indexOf("Dinner") >= 0 || +r.dinners > 0;
+    var prep = [];
+    if (hasStay) prep.push("Zimmer");
+    if (/Skipass|Tageskarte/i.test(labels)) prep.push("Skipässe"); else if (/Testpass/i.test(labels)) prep.push("Testpässe");
+    if (hasDinner) prep.push("Dinner");
+    var prepText = prep.length > 1 ? prep.slice(0, -1).join(", ") + " und " + prep[prep.length - 1] : prep[0] || "alles";
+    var body = [
+      first ? "Hoi " + first : "Hoi",
+      "",
+      "Vielen Dank für deine Bestellung und dass du beim " + title + (when ? " am " + when : "") + " dabei bist – wir freuen uns sehr!",
+      "",
+      "Laut deiner Bestellung #" + str(r.orderNumber) + " seid ihr " + num(persons) + " Personen" + (lines.length ? ":" : ".")
+    ].concat(lines, [
+      "",
+      "Damit wir " + prepText + " richtig vorbereiten können, brauchen wir noch die Angaben " + (missing === 1 ? "zu deiner Begleitperson" : "zu deinen " + num(missing) + " Begleitpersonen") + ":",
+      "– Vorname und Name",
+      "– Adresse (Strasse, PLZ, Ort)",
+      "– Geburtsdatum"
+    ].concat(r.genderAsk === "companions" || r.genderAsk === "all" ? ["– ob Frauen- oder Männerzimmer (die Mehrbettzimmer sind getrennt)"] : [],
+      r.genderAsk === "all" ? ["", "Und für dich selbst: Sollen wir dich im Mehrbettzimmer bei den Frauen oder bei den Männern einteilen?"] : [],
+      dinnerOf(r) ? [""].concat(dinnerLines(r).join("\n\n").split("\n")) : [],
+      hasDinner ? ["", "Das Fondue beim Dinner am Samstagabend ist vegetarisch – auf Wunsch gibt es eine vegane Alternative. Gib uns einfach Bescheid, wer von euch vegan essen möchte."] : [], [
+      "",
+      "Am einfachsten antwortest du direkt auf diese Mail.",
+      "",
+      "Wir freuen uns, das Testweekend gemeinsam mit euch zu verbringen!",
+      "",
+      "Liebe Grüsse aus dem radix"
+    ]));
+    return { to: str(r.email).trim(), subject: str(ev.name) + " – wer kommt mit?" + (dinnerOf(r) ? " Und eine Frage zum Dinner" : "") + " (Bestellung #" + str(r.orderNumber) + ")", body: body.join("\n") };
+  }
+  function mailtoHref(m) {
+    var to = encodeURIComponent(m.to).replace(/%40/g, "@");
+    return "mailto:" + to + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body.replace(/\r?\n/g, "\r\n"));
+  }
+  // Entwürfe (angepasste Mails) und aufgeklappte Zeilen überstehen ein Neuladen der Seite (nur in diesem Tab).
+  var DRAFT_KEY = "radix-mail-drafts", OPEN_KEY = "radix-open-rows", MAIL_OPEN_KEY = "radix-mail-open";
+  function loadJson(key) { try { var v = JSON.parse(sessionStorage.getItem(key) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+  function saveJson(key, v) { try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* ignorieren */ } }
+  state.drafts = loadJson(DRAFT_KEY);
+  state.open = loadJson(OPEN_KEY);
+  state.mailOpen = loadJson(MAIL_OPEN_KEY);
+
+  function mailBox(r) {
+    // Eine Mail pro Kunde: fehlen Namen, enthält diese Vorlage auch die Dinner-Frage; sonst eigene Dinner-Vorlage.
+    var f = followUpOf(r), d = dinnerOf(r); if (!f && !d) return "";
+    var key = f ? String(r.bookingId) : r.bookingId + ":dinner";
+    var draft = state.drafts[key], ev = state.doc.report.event;
+    var m = draft && typeof draft === "object" ? { to: str(draft.to), subject: str(draft.subject), body: str(draft.body) } : f ? mailDraft(r, ev) : dinnerDraft(r, ev);
+    var link = m.to ? ' href="' + esc(mailtoHref(m)) + '"' : ' href="#" aria-disabled="true"';
+    var info = (f
+      ? missingText(r) + (f === "check" ? " · Bestellkommentar prüfen – vielleicht stehen die Namen schon drin" : " · kein Bestellkommentar") + (d ? " · dazu Dinner doppelt?" : "")
+      : dinnerText(r) + (d === "check" ? " · Bestellkommentar prüfen – vielleicht ist es für jemanden ohne Übernachtung" : " · kein Bestellkommentar")) +
+      (m.to ? "" : " · keine E-Mail-Adresse in der Bestellung") + (draft ? " · Entwurf angepasst" : "");
+    var check = f ? f === "check" : d === "check";
+    // Zugeklappt: nur die Zeile mit Hinweis + Knopf; erst ein Klick zeigt Empfänger, Betreff und Text.
+    return '<details class="mailbox' + (check ? " check" : "") + '" data-mailbox="' + esc(key) + '"' + (state.mailOpen[key] ? " open" : "") + ">" +
+      '<summary><span class="mailbox-head"><span class="mb-title">' + (f ? "Teilnehmende nachfragen" : "Dinner doppelt gebucht?") + '</span><span class="mb-info">' + esc(info) + "</span></span>" +
+        '<span class="btn mb-toggle"><span class="mb-open">Mail-Vorlage</span><span class="mb-close">Mail-Vorlage schliessen</span></span></summary>' +
+      '<div class="mailbox-body">' +
+      '<div class="mail-grid">' +
+        '<label class="field"><span>An</span><div class="row"><input data-f="to" readonly value="' + esc(m.to) + '"><button type="button" class="btn" data-copy="to">Kopieren</button></div></label>' +
+        '<label class="field"><span>Betreff</span><div class="row"><input data-f="subject" value="' + esc(m.subject) + '"><button type="button" class="btn" data-copy="subject">Kopieren</button></div></label>' +
+      "</div>" +
+      '<label class="field"><span>Text – vor dem Senden anpassbar</span><textarea data-f="body" spellcheck="true">' + esc(m.body) + "</textarea></label>" +
+      '<div class="mail-actions"><a class="btn primary" data-open target="_blank" rel="noopener"' + link + ">Im Mailprogramm öffnen</a>" +
+        '<button type="button" class="btn" data-copy="body">Text kopieren</button>' +
+        '<button type="button" class="btn" data-reset>Vorlage zurücksetzen</button>' +
+        '<span class="copied" role="status"></span></div>' +
+      '<p class="note" style="text-align:left;margin:0">Öffnet sich kein Mailprogramm (je nach Browser und Ansicht): Empfänger, Betreff und Text kopieren und in eine neue Mail einfügen.</p>' +
+      "</div></details>";
+  }
+  function copyFrom(box, field) {
+    var el = box.querySelector('[data-f="' + field + '"]'), out = box.querySelector(".copied");
+    if (!el) return;
+    var done = function (ok) { if (out) out.textContent = ok ? "Kopiert ✓" : "Markiert – jetzt mit Strg+C (Mac: ⌘+C) kopieren"; };
+    var fallback = function () { try { el.focus(); el.select(); } catch (err) { /* ignorieren */ } done(false); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(function () { done(true); }, fallback);
+      else fallback();
+    } catch (err) { fallback(); }
+  }
+
+  // ------------------------------------------------------------ Tickets & Verpflegung
+  function renderLines(rep) {
+    var other = rep.contingents.filter(function (c) { return c.group !== "Unterkunft"; });
+    $("lines").innerHTML = other.map(function (c) {
+      return '<li><div class="line-head"><b>' + esc(c.name) + '</b><span class="tab"><strong>' + num(c.sold) + "</strong> / " + (c.total == null ? "–" : num(c.total)) + "</span></div>" + bar(c.sold, c.total) + "</li>";
+    }).join("");
+  }
+  function donut(fondue, vegi) {
+    var total = fondue + vegi, r = 46, circ = 2 * Math.PI * r, v = total > 0 ? vegi / total * circ : 0;
+    return '<svg class="donut" viewBox="0 0 116 116" role="img" aria-label="' + num(fondue) + ' Fondue, ' + num(vegi) + ' Vegi">' +
+      '<circle cx="58" cy="58" r="' + r + '" fill="none" stroke="var(' + (total > 0 ? "--p-green" : "--track") + ')" stroke-width="14"/>' +
+      (vegi > 0 ? '<circle cx="58" cy="58" r="' + r + '" fill="none" stroke="var(--vegi)" stroke-width="14" stroke-dasharray="' + v.toFixed(1) + " " + (circ - v).toFixed(1) + '" transform="rotate(-90 58 58)"/>' : "") +
+      '<text class="t1" x="58" y="58" text-anchor="middle">' + num(total) + '</text><text class="t2" x="58" y="75" text-anchor="middle">Dinner Sa</text></svg>';
+  }
+  function renderMeals(rep) {
+    var m = rep.meals;
+    var html = '<div class="meal">' + donut(m.fondue, m.vegiTotal) + "<ul>" +
+      '<li><i class="sw" style="background:var(--p-green)"></i> <b class="num">' + num(m.fondue) + "</b> Fondue</li>" +
+      '<li><i class="sw" style="background:var(--vegi)"></i> <b class="num">' + num(m.vegiTotal) + "</b> Vegi</li>" +
+      '<li style="color:var(--muted)">' + num(m.dinnerFromStays) + " aus Zimmer und Bett · " + num(m.dinnerTickets) + " einzeln gekauft</li>" +
+      (m.dinnerUnclear ? '<li style="color:var(--muted)">(+' + num(m.dinnerUnclear) + ") unklar – trotz Übernachtung gekauft, zählt erst nach Klärung</li>" : "") +
+      (m.dinnerCredited ? '<li style="color:var(--muted)">' + num(m.dinnerCredited) + " doppelt gebucht und gutgeschrieben – zählt nicht</li>" : "") +
+      (m.dinnerCrew ? '<li style="color:var(--muted)"><i class="sw crew"></i> davon ' + num(m.dinnerCrew) + " Crew intern</li>" : "") +
+      '<li style="color:var(--muted)">' + num(m.breakfast) + " Frühstück So" + (m.breakfastCrew ? " · davon " + num(m.breakfastCrew) + " Crew intern" : "") + "</li></ul></div>";
+    var ex = rep.extern && rep.extern.groups.length ? rep.extern : null, et = ex ? ex.totals : null;
+    var cr = rep.crew, ct = cr ? cr.totals : null;
+    // Aufteilung Kunden / Crew / Brands (User 02.12.). Crew = Radix-Crew inkl. Lux-Gäste; Kunden = Shop ohne Crew.
+    var crewDinner = ct ? ct.dinner : 0, crewInShop = ct ? ct.inReport.dinner : 0;
+    var custDinner = Math.max(0, m.dinnerTotal - crewInShop), custVegi = Math.min(m.vegiTotal, custDinner);
+    var split = {
+      fondue: [custDinner - custVegi, crewDinner, et ? et.fondue : 0],
+      vegi: [custVegi, 0, et ? et.vegi : 0],
+      dinner: [custDinner, crewDinner, et ? et.dinner : 0]
+    };
+    var lift = { "Skipass Sa": [ct ? ct.liftSa : 0, et ? et.lift : 0], "Skipass So": [ct ? ct.liftSo : 0, et ? et.lift : 0] };
+    // Puffer für Kunden (User 02.12.): +5 nur bei den Skipässen, nicht beim Dinner. Crew-Lifttickets sind schon da: in Klammern, zählen nicht.
+    var RESERVE = 5;
+    var skiRows = [];
+    html += '<div class="passes">' + rep.tickets.map(function (t) {
+      // Skipässe: Kunden (Shop) + Reserve + Brands; Crew nur in Klammern. Testpässe nur aus dem Shop.
+      var add = lift[t.label];
+      if (!add) return '<div class="pass"><span>' + esc(t.label) + '</span><b class="num">' + num(t.count) + "</b></div>";
+      skiRows.push([t.label, t.count, add[0], add[1]]);
+      return '<div class="pass"><span>' + esc(t.label) + '</span><b class="num">' + num(t.count + RESERVE + add[1]) + "</b><small>" +
+        num(t.count) + " Kunden + " + RESERVE + " Reserve" + (add[1] ? " · " + num(add[1]) + " Brands" : "") + (add[0] ? " · Crew (" + num(add[0]) + ") schon da" : "") + "</small></div>";
+    }).join("") + "</div>";
+    if (ex) {
+      html += '<div class="extern"><h4>Brands (extern) – Dinner und Liftticket Sa + So von Radix</h4><table><thead><tr><th></th><th>Fondue</th><th>Vegi</th><th>Liftticket</th></tr></thead><tbody>' +
+        ex.groups.map(function (g) { return "<tr><td>" + esc(g.name) + "</td><td>" + num(g.fondue) + "</td><td>" + num(g.vegi) + "</td><td>" + num(g.lift) + "</td></tr>"; }).join("") +
+        "</tbody><tfoot><tr><td>Total</td><td>" + num(et.fondue) + "</td><td>" + num(et.vegi) + "</td><td>" + num(et.lift) + "</td></tr></tfoot></table></div>";
+    }
+    if (ex || cr) {
+      // Spalten: Kunden | Reserve | Crew | Brands | Total. countCrew=false → Crew in Klammern, zählt nicht (Lifttickets schon da).
+      var row = function (label, cust, reserve, crew, countCrew, brands, cls) {
+        return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + esc(label) + "</td><td>" + num(cust) + "</td><td>" + (reserve ? "+" + num(reserve) : "–") + "</td><td>" +
+          (countCrew ? num(crew) : crew ? "(" + num(crew) + ")" : "–") + "</td><td>" + num(brands) + "</td><td>" + num(cust + reserve + (countCrew ? crew : 0) + brands) + "</td></tr>";
+      };
+      html += '<div class="extern"><h4>Total zum Reservieren</h4><table><thead><tr><th></th><th>Kunden</th><th>Reserve</th><th>Crew</th><th>Brands</th><th>Total</th></tr></thead><tbody>' +
+        row("Fondue", split.fondue[0], 0, split.fondue[1], true, split.fondue[2]) +
+        row("Vegi", split.vegi[0], 0, split.vegi[1], true, split.vegi[2]) +
+        row("Dinner Sa", split.dinner[0], 0, split.dinner[1], true, split.dinner[2], "sum") +
+        skiRows.map(function (r) { return row(r[0], r[1], RESERVE, r[2], false, r[3], "sum"); }).join("") + "</tbody></table>" +
+        '<p class="note" style="text-align:left;margin:6px 0 0">Reserve: +' + RESERVE + " Puffer für Kunden bei den Skipässen. Crew-Lifttickets in Klammern: schon vorhanden, zählen nicht." +
+        " Crew = Radix-Crew inkl. Lux-Gäste (Vegi nicht erfasst, als Fondue gezählt). Kunden = Shop ohne Crew" +
+        (m.dinnerUnclear ? " · (+" + num(m.dinnerUnclear) + " Dinner unklar, nicht dabei)" : "") + ".</p></div>";
+    }
+    if (m.vegiHints && m.vegiHints.length) {
+      html += '<div class="hints"><p>Vegi laut Bestellkommentar, bitte prüfen (' + num(m.vegiFromComments) + ")</p><ul>" +
+        m.vegiHints.map(function (h) { return "<li>#" + esc(h.orderNumber) + " " + esc(h.name) + " (" + num(h.count) + "×): «" + esc(h.text) + "»</li>"; }).join("") + "</ul></div>";
+    }
+    $("meals").innerHTML = html;
+  }
+
+  // ------------------------------------------------------------ Verlauf
+  function renderChart(rep) {
+    var days = rep.salesByDay || [], total = days.reduce(function (n, x) { return n + x.bookings; }, 0);
+    if (!days.length || !total) {
+      $("chart").innerHTML = '<div class="empty">Noch keine Bestellungen' + (rep.event.ordersFrom ? " seit " + esc(dateCh(rep.event.ordersFrom)) : "") + ". Der Verlauf erscheint mit der ersten Bestellung.</div>";
+      return;
+    }
+    var W = 560, H = 220, L = 30, R = 58, T = 14, B = 26;
+    var maxB = Math.max(1, Math.max.apply(null, days.map(function (x) { return x.bookings; })));
+    var cum = 0, cumArr = days.map(function (x) { return (cum += x.revenue); }), maxR = Math.max(1, cum);
+    var bw = (W - L - R) / days.length;
+    function y(v) { return T + (H - T - B) * (1 - v / maxB); }
+    function yr(v) { return T + (H - T - B) * (1 - v / maxR); }
+    var bars = days.map(function (x, i) {
+      if (!x.bookings) return "";
+      return '<rect class="b" x="' + (L + i * bw + bw * .15).toFixed(1) + '" y="' + y(x.bookings).toFixed(1) + '" width="' + Math.max(1, bw * .7).toFixed(1) + '" height="' + (H - B - y(x.bookings)).toFixed(1) + '" rx="2"><title>' + esc(dateCh(x.date)) + ": " + x.bookings + " Bestellung(en), " + esc(chf(x.revenue)) + "</title></rect>";
+    }).join("");
+    var path = cumArr.map(function (v, i) { return (i ? "L" : "M") + (L + i * bw + bw / 2).toFixed(1) + "," + yr(v).toFixed(1); }).join(" ");
+    var last = cumArr.length - 1;
+    var every = Math.max(1, Math.ceil(days.length / 6));
+    var labels = days.map(function (x, i) { return i % every ? "" : '<text x="' + (L + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(dateCh(x.date).slice(0, 6)) + "</text>"; }).join("");
+    $("chart").innerHTML = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Bestellungen pro Tag und kumulierter Umsatz">' +
+      '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/><line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(maxB) + '" y2="' + y(maxB) + '" stroke-dasharray="3 4"/>' +
+      bars + '<path class="cum" d="' + path + '"/><circle class="dot" cx="' + (L + last * bw + bw / 2).toFixed(1) + '" cy="' + yr(cumArr[last]).toFixed(1) + '" r="4"/>' +
+      labels + '<text x="' + (L - 6) + '" y="' + (y(maxB) + 4) + '" text-anchor="end">' + maxB + '</text><text x="' + (W - R + 6) + '" y="' + (yr(maxR) + 4) + '">' + esc(intFmt.format(Math.round(maxR))) + "</text></svg>" +
+      '<div class="chart-key"><span><i class="sw" style="background:var(--p-blue)"></i> Bestellungen pro Tag</span><span><i class="sw" style="background:var(--accent)"></i> Umsatz kumuliert (CHF)</span></div>';
+  }
+
+  // ------------------------------------------------------------ Neueste
+  function renderFeed(rows) {
+    var list = rows.filter(function (r) { return !r.reserved; }).sort(function (a, b) { return String(b.orderDate).localeCompare(String(a.orderDate)); }).slice(0, 8);
+    $("feed").innerHTML = list.length ? list.map(function (r) {
+      var isNew = Date.now() - Date.parse(r.orderDate) < DAY;
+      return '<li class="' + (r.cancelled ? "x" : "") + '"><div class="who">' + esc(r.name) + (isNew ? '<span class="new">NEU</span>' : "") + (r.cancelled ? ' <span class="chip">Storniert</span>' : "") + "</div>" +
+        '<div class="what">' + esc(r.items) + '</div><div class="amt"><b class="num">' + esc(chf(r.total)) + "</b>#" + esc(r.orderNumber) + " · " + esc(dateTime(r.orderDate)) + "</div></li>";
+    }).join("") : '<li><div class="what">Noch keine Bestellungen.</div></li>';
+  }
+
+  // ------------------------------------------------------------ Tabelle
+  var COLS = [
+    { key: "orderDate", label: "Bestellung" }, { key: "name", label: "Kunde" }, { key: "place", label: "Adresse" }, { key: null, label: "Kontakt" },
+    { key: null, label: "Artikel" }, { key: "persons", label: "Pers.", n: true }, { key: "overnights", label: "Nächte", n: true },
+    { key: "dinners", label: "Dinner", n: true }, { key: "total", label: "Betrag", n: true }
+  ];
+  function renderTable() {
+    if (!state.doc) return;
+    var rows = rowsOf(state.doc.report), q = state.q.trim().toLowerCase();
+    var visible = rows.filter(function (r) {
+      if (!state.showX && r.cancelled) return false;
+      if (state.onlyTodo && !followUpOf(r)) return false;
+      if (state.onlyDinner && !dinnerOf(r)) return false;
+      if (state.cat && (r.categories || []).indexOf(state.cat) < 0) return false;
+      if (!q) return true;
+      return [r.orderNumber, r.name, r.street, r.city, r.country, r.phone, r.email, r.items, r.remarks, (r.participants || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    var k = state.sort.key, dir = state.sort.dir;
+    visible.sort(function (a, b) {
+      var x = a[k], y = b[k];
+      var c = typeof x === "number" && typeof y === "number" ? x - y : String(x || "").localeCompare(String(y || ""), "de-CH");
+      return c * dir;
+    });
+    var todoN = rows.filter(function (r) { return followUpOf(r); }).length;
+    $("only-todo-wrap").hidden = todoN === 0;
+    $("todo-count").textContent = todoN ? "(" + num(todoN) + ")" : "";
+    if (!todoN && state.onlyTodo) { state.onlyTodo = false; $("only-todo").checked = false; }
+    var dinnerN = rows.filter(function (r) { return dinnerOf(r); }).length;
+    $("only-dinner-wrap").hidden = dinnerN === 0;
+    $("dinner-count").textContent = dinnerN ? "(" + num(dinnerN) + ")" : "";
+    if (!dinnerN && state.onlyDinner) { state.onlyDinner = false; $("only-dinner").checked = false; }
+    // Reservierungen (Crew intern) sind keine Bestellungen (rowsOf filtert sie schon).
+    var resAll = rows.filter(function (r) { return r.reserved; }).length, resVis = visible.filter(function (r) { return r.reserved; }).length;
+    $("cnt").textContent = num(visible.length - resVis) + " von " + num(rows.length - resAll) + " Bestellungen" + (resVis ? " · " + num(resVis) + (resVis === 1 ? " Reservierung" : " Reservierungen") + " Crew intern" : "");
+    if (!rows.length) {
+      $("table").innerHTML = '<div class="empty">Noch keine Bestellungen' + (state.doc.report.event.ordersFrom ? " seit " + esc(dateCh(state.doc.report.event.ordersFrom)) : "") + ". Neue Bestellungen erscheinen hier automatisch.</div>";
+      return;
+    }
+    var head = "<tr>" + COLS.map(function (c) {
+      if (!c.key) return '<th scope="col"' + (c.n ? ' class="n"' : "") + ">" + c.label + "</th>";
+      var on = state.sort.key === c.key, aria = on ? (state.sort.dir > 0 ? "ascending" : "descending") : "none";
+      return '<th scope="col" aria-sort="' + aria + '"' + (c.n ? ' class="n"' : "") + '><button type="button" data-sort="' + c.key + '">' + c.label + (on ? (state.sort.dir > 0 ? " ▴" : " ▾") : "") + "</button></th>";
+    }).join("") + "</tr>";
+    var body = visible.map(function (r) {
+      var open = !!state.open[r.bookingId];
+      var vegi = r.vegi ? '<span class="vg' + (r.vegiFromComment ? " check" : "") + '" title="' + (r.vegiFromComment ? "Vegi laut Kommentar, bitte prüfen" : "Vegi laut Formular") + '">' + num(r.vegi) + "× Vegi" + (r.vegiFromComment ? " ?" : "") + "</span>" : "";
+      var lines = r.lines || [];
+      var itemsHtml = lines.length ? lines.map(function (l) { return "<div>" + num(l.qty) + "× " + esc(l.label) + "</div>"; }).join("") : esc(r.items);
+      var birth = r.birthdate ? "Geb. " + esc(dateCh(r.birthdate)) : "";
+      var parts = r.participants || [];
+      var detail = '<div class="detail">' +
+        "<div><h4>Positionen</h4><ul>" + (lines.length ? lines.map(function (l) { return "<li>" + num(l.qty) + "× " + esc(l.label) + (l.sku ? " <small>" + esc(l.sku) + "</small>" : "") + (r.reserved ? "</li>" : " · à " + esc(chf(l.unitPrice)) + " = <b>" + esc(chf(l.total)) + "</b></li>"); }).join("") : "<li>" + esc(r.items) + "</li>") + "</ul>" +
+          (dinnerOf(r) ? '<p style="margin-top:6px">Dinner doppelt? ' + esc(dinnerText(r)) + " – zählt bis zur Klärung nicht, Mail-Vorlage unten.</p>" :
+            r.dinnerResolution === "credit" ? '<p style="margin-top:6px">' + esc(num(+r.extraDinners || 0) + "× Dinner doppelt gebucht – gutgeschrieben, zählt nicht.") + "</p>" :
+            r.dinnerResolution === "ok" ? '<p style="margin-top:6px">' + esc(num(+r.extraDinners || 0) + "× Dinner zusätzlich – geklärt, zählt.") + "</p>" : "") + "</div>" +
+        "<div><h4>Teilnehmende</h4>" + (parts.length ? "<ul>" + parts.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
+            (r.reserved && r.persons > parts.length ? "<p>Übrige " + num(r.persons - parts.length) + " Plätze: Crew intern, Namen folgen.</p>" : "") : (r.reserved ? "<p>Von Radix für die Crew intern reserviert.</p>" : "<p>Noch nicht namentlich erfasst" + (followUpOf(r) ? "." : " – siehe Bestellkommentar.") + "</p>")) +
+          (followUpOf(r) ? '<p style="margin-top:6px">' + esc(missingText(r)) + " – Mail-Vorlage unten.</p>" : "") + "</div>" +
+        (r.reserved ? "" : "<div><h4>Bestellkommentar</h4><p>" + (r.comment ? esc(r.comment) : "–") + "</p></div>") +
+        (r.adminNote ? "<div><h4>Notiz Radix</h4><p>" + esc(r.adminNote) + "</p></div>" : "") +
+        (r.reserved ? "" : "<div><h4>Bestellung</h4><p>#" + esc(r.orderNumber) + " · " + esc(dateTime(r.orderDate)) + "<br>" + esc(r.cancelled ? "Storniert" : (PAY[r.paymentStatus] || r.paymentStatus)) + " · " + esc(chf(r.total)) + "</p></div>") +
+        "</div>";
+      return '<tr class="row' + (r.cancelled ? " x" : "") + (r.reserved ? " crew" : "") + '" data-id="' + esc(r.bookingId) + '" tabindex="0" aria-expanded="' + open + '">' +
+        (r.reserved ? "<td><b>Reservierung</b><small>von Radix</small></td>" : "<td><b>#" + esc(r.orderNumber) + "</b><small>" + esc(dateTime(r.orderDate)) + "</small></td>") +
+        "<td><b>" + esc(r.name) + "</b><small>" + (r.reserved ? "aus dem Shop-Bestand genommen" : "") + birth + (parts.length > 1 ? (birth ? " · " : "") + num(parts.length) + " Teilnehmende" : "") + "</small>" + todoTag(r) + "</td>" +
+        "<td>" + esc(r.street) + "<small>" + esc(r.city) + (r.country && !/^(schweiz|switzerland|ch)$/i.test(r.country) ? ", " + esc(r.country) : "") + "</small></td>" +
+        "<td>" + esc(r.phone) + "<small>" + esc(r.email) + "</small></td>" +
+        '<td class="items">' + itemsHtml + "</td>" +
+        '<td class="n">' + num(r.persons) + '</td><td class="n">' + (r.overnights ? num(r.overnights) : "") + '</td><td class="n">' + (r.dinners ? num(r.dinners) : "") + (dinnerOf(r) ? ' <span title="unklar, zählt nicht">(+' + num(+r.extraDinners || 0) + ")</span>" : "") + vegi + "</td>" +
+        (r.reserved ? '<td class="n"><b>–</b><small>kein Umsatz</small></td></tr>' : '<td class="n"><b>' + esc(chf(r.total)) + "</b><small>" + esc(r.cancelled ? "Storniert" : (PAY[r.paymentStatus] || r.paymentStatus)) + "</small></td></tr>") +
+        (open ? '<tr class="more"><td colspan="9">' + detail + mailBox(r) + "</td></tr>" : "");
+    }).join("");
+    var oldWrap = document.querySelector("#table .tablewrap"), keepLeft = oldWrap ? oldWrap.scrollLeft : 0;
+    var act = document.activeElement, keepFocus = null;
+    if (act && $("table").contains(act)) {
+      if (act.getAttribute("data-id")) keepFocus = 'tr[data-id="' + act.getAttribute("data-id") + '"]';
+      else if (act.getAttribute("data-sort")) keepFocus = 'button[data-sort="' + act.getAttribute("data-sort") + '"]';
+    }
+    $("table").innerHTML = '<div class="tablewrap"><table><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>" +
+      (state.doc.report.rowsOmitted ? '<p class="note">' + num(state.doc.report.rowsOmitted) + " ältere Bestellungen sind wegen der Grösse hier nicht aufgeführt; sie stehen in der Excel-Datei.</p>" : "");
+    var newWrap = document.querySelector("#table .tablewrap"); if (newWrap) newWrap.scrollLeft = keepLeft;
+    if (keepFocus) { var el = document.querySelector("#table " + keepFocus); if (el) el.focus({ preventScroll: true }); }
+  }
+
+  // ------------------------------------------------------------ Gesamt
+  function render() {
+    safe(renderHead);
+    var locked = state.status === "locked";
+    $("lock").hidden = !locked;
+    if (locked) { $("content").hidden = true; $("state-box").hidden = true; return; }
+    var d = state.doc;
+    if (!d || !d.report) {
+      $("content").hidden = true; $("state-box").hidden = false;
+      $("state-msg").textContent =
+        state.status === "error" ? "Die Daten in dieser Seite konnten nicht gelesen werden" + (state.detail ? " (" + state.detail + ")" : "") + ". Bitte Seite neu laden." :
+        state.status === "empty" ? "Es wurden noch keine Daten übertragen. Der Aktualisierungs-Auftrag veröffentlicht sie automatisch." :
+        state.status === "pageerror" ? "Die Seite hat einen Fehler gemeldet: " + state.detail :
+        "Die Daten werden geladen …";
+      return;
+    }
+    $("state-box").hidden = true; $("content").hidden = false;
+    var rep = d.report, rows = rowsOf(rep);
+    safe(renderKpis, rep); safe(renderStays, rep); safe(renderDorms, rep); safe(renderPrivateRooms, rep); safe(renderCrew, rep); safe(renderLines, rep); safe(renderMeals, rep); safe(renderChart, rep); safe(renderFeed, rows); safe(renderTable);
+  }
+
+  // ------------------------------------------------------------ Bedienung
+  $("q").addEventListener("input", function (e) { state.q = e.target.value; renderTable(); });
+  $("show-x").addEventListener("change", function (e) { state.showX = e.target.checked; renderTable(); });
+  $("only-todo").addEventListener("change", function (e) { state.onlyTodo = e.target.checked; renderTable(); });
+  $("only-dinner").addEventListener("change", function (e) { state.onlyDinner = e.target.checked; renderTable(); });
+  $("cats").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cat]"); if (!b) return;
+    state.cat = b.getAttribute("data-cat");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderTable();
+  });
+  $("table").addEventListener("click", function (e) {
+    var box = e.target.closest("[data-mailbox]");
+    if (box) {
+      var c = e.target.closest("button[data-copy]");
+      if (c) copyFrom(box, c.getAttribute("data-copy"));
+      else if (e.target.closest("button[data-reset]")) { delete state.drafts[box.getAttribute("data-mailbox")]; saveJson(DRAFT_KEY, state.drafts); renderTable(); }
+      else if (e.target.closest('[data-open][aria-disabled="true"]')) e.preventDefault();
+      return;
+    }
+    var s = e.target.closest("button[data-sort]");
+    if (s) { var k = s.getAttribute("data-sort"); state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : (k === "name" ? 1 : -1) }; renderTable(); return; }
+    var tr = e.target.closest("tr.row"); if (!tr) return;
+    var id = tr.getAttribute("data-id");
+    if (state.open[id]) delete state.open[id]; else state.open[id] = true;
+    saveJson(OPEN_KEY, state.open);
+    renderTable();
+  });
+  $("table").addEventListener("toggle", function (e) {
+    var box = e.target; if (!box || !box.matches || !box.matches("details[data-mailbox]")) return;
+    var id = box.getAttribute("data-mailbox");
+    if (box.open) state.mailOpen[id] = true; else delete state.mailOpen[id];
+    saveJson(MAIL_OPEN_KEY, state.mailOpen);
+  }, true);
+  $("table").addEventListener("input", function (e) {
+    var box = e.target.closest && e.target.closest("[data-mailbox]"); if (!box) return;
+    var val = function (field) { var el = box.querySelector('[data-f="' + field + '"]'); return el ? el.value : ""; };
+    var m = { to: val("to"), subject: val("subject"), body: val("body") };
+    state.drafts[box.getAttribute("data-mailbox")] = m;
+    saveJson(DRAFT_KEY, state.drafts);
+    var a = box.querySelector("[data-open]");
+    if (m.to) { a.href = mailtoHref(m); a.removeAttribute("aria-disabled"); } else { a.href = "#"; a.setAttribute("aria-disabled", "true"); }
+  });
+  $("table").addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.row")) { e.preventDefault(); e.target.click(); }
+  });
+
+  // Dekoration: Bergkamm im Kopfband
+  function ridge() {
+    var c = $("ridge"), ctx = c.getContext && c.getContext("2d"); if (!ctx) return;
+    var w = c.clientWidth, h = c.clientHeight, dpr = window.devicePixelRatio || 1;
+    c.width = w * dpr; c.height = h * dpr; ctx.scale(dpr, dpr);
+    var pts = [0.0, .55, .08, .35, .17, .62, .27, .12, .36, .5, .45, .28, .55, .58, .66, .2, .76, .48, .86, .3, .95, .6, 1, .45];
+    ctx.beginPath(); ctx.moveTo(0, h);
+    for (var i = 0; i < pts.length; i += 2) ctx.lineTo(pts[i] * w, pts[i + 1] * h);
+    ctx.lineTo(w, h); ctx.closePath();
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--band-muted").trim() || "#999"; ctx.fill();
+  }
+  ridge(); window.addEventListener("resize", ridge);
+
+  setInterval(function () { safe(renderHead); }, 30000);
+  render();
+
+  // ------------------------------------------------------------ Live-Daten
+  window.addEventListener("error", function (e) {
+    if (state.doc) return;
+    state.status = "pageerror"; state.detail = (e && e.message) || "unbekannt"; render();
+  });
+  // ---- Passwort & Entschlüsselung (PBKDF2-SHA256 → AES-256-GCM, Format siehe src/server/report/artifact-crypto.ts)
+  var PW_KEY = "radix-live-pw";
+  function loadPw() {
+    try { return sessionStorage.getItem(PW_KEY) || localStorage.getItem(PW_KEY) || ""; } catch (e) { return ""; }
+  }
+  function savePw(pw, remember) {
+    try { sessionStorage.setItem(PW_KEY, pw); } catch (e) { /* ignorieren */ }
+    try { if (remember) localStorage.setItem(PW_KEY, pw); else localStorage.removeItem(PW_KEY); } catch (e) { /* ignorieren */ }
+  }
+  function clearPw() {
+    try { sessionStorage.removeItem(PW_KEY); localStorage.removeItem(PW_KEY); } catch (e) { /* ignorieren */ }
+  }
+  var password = loadPw(), raw = null, keyCache = null;
+  function b64(str) { var bin = atob(str), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+  function deriveKey(pw, env) {
+    var id = pw + "|" + env.salt + "|" + env.iter;
+    if (keyCache && keyCache.id === id) return keyCache.p;
+    var iter = Math.min(2000000, Math.max(100000, +env.iter || 0));
+    var p = crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(env.salt), iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    });
+    keyCache = { id: id, p: p };
+    return p;
+  }
+  function gunzip(buf) {
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  }
+  function decrypt(env, pw) {
+    var data = Array.isArray(env.data) ? env.data.join("") : String(env.data || "");
+    return deriveKey(pw, env).then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(env.iv) }, k, b64(data)); })
+      .then(function (buf) { return env.zip === "gzip" ? gunzip(buf) : buf; })
+      .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function showLocked(msg) {
+    state.doc = null; state.status = "locked"; render();
+    var err = $("pw-err"); err.textContent = msg || ""; err.hidden = !msg;
+    if (!msg) setTimeout(function () { try { $("pw").focus(); } catch (e) { /* ignorieren */ } }, 0);
+  }
+  function openRaw(fromUser) {
+    if (!raw) return;
+    if (!raw.enc) { setDoc(normalize(raw)); return; }
+    if (!password) { showLocked(""); return; }
+    var pw = password, dataHash = raw.dataHash;
+    $("unlock").disabled = true;
+    decrypt(raw.enc, pw).then(function (report) {
+      $("unlock").disabled = false;
+      if (!raw || raw.dataHash !== dataHash) return;
+      setDoc(normalize({ checkedAt: raw.checkedAt, dataChangedAt: raw.dataChangedAt, dataHash: raw.dataHash, report: report }));
+    }, function () {
+      $("unlock").disabled = false;
+      password = ""; clearPw();
+      showLocked(fromUser ? "Falsches Passwort. Bitte nochmals versuchen." : "Das gespeicherte Passwort passt nicht mehr. Bitte neu eingeben.");
+    });
+  }
+  function setDoc(next) {
+    var prev = state.doc;
+    state.doc = next;
+    state.status = next ? "ok" : "error";
+    state.detail = next ? "" : "Datenformat";
+    if (prev && next && prev.dataHash && prev.dataHash === next.dataHash) { safe(renderHead); return; }
+    render();
+  }
+  $("lock").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pw = $("pw").value;
+    if (!pw) return;
+    password = pw; savePw(pw, $("remember").checked); $("pw").value = "";
+    openRaw(true);
+  });
+  $("lockbtn").addEventListener("click", function () {
+    password = ""; clearPw(); keyCache = null;
+    // Entwürfe enthalten Kundendaten: beim Sperren mitlöschen.
+    state.drafts = {}; state.open = {}; state.mailOpen = {};
+    try { sessionStorage.removeItem(DRAFT_KEY); sessionStorage.removeItem(OPEN_KEY); sessionStorage.removeItem(MAIL_OPEN_KEY); } catch (e) { /* ignorieren */ }
+    showLocked("");
+  });
+
+  // Die Daten stecken (verschlüsselt) in der Seite selbst – kein claude.ai-Login nötig.
+  function loadEmbedded() {
+    var el = $("radix-data"), next = null;
+    try { next = JSON.parse(el ? el.textContent : "null"); } catch (e) { state.status = "error"; state.detail = "Datenformat"; render(); return; }
+    if (!next) { raw = null; state.doc = null; state.status = "empty"; render(); return; }
+    if (typeof next !== "object") { state.status = "error"; state.detail = "Datenformat"; render(); return; }
+    raw = next;
+    openRaw(false);
+  }
+  loadEmbedded();
+})();
+</script>
